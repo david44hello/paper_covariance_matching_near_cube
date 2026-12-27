@@ -1,0 +1,2476 @@
+
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,booktabs,enumitem}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{xcolor,eso-pic}
+\definecolor{slatenavy}{HTML}{4A607A}
+\AddToShipoutPictureBG{\AtPageLowerLeft{\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{11mm}){\color{slatenavy}\rule{1.3mm}{1.3mm}}\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{\dimexpr\paperheight-12.3mm\relax}){\color{slatenavy}\rule{1.3mm}{1.3mm}}}}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black,hypertexnames=false]{hyperref}
+\emergencystretch=1.5em
+\raggedbottom
+\hypersetup{
+  pdftitle={A Convex Body Almost Equal to a High-Dimensional Cube Can Be Almost Disjoint from Every Parallelepiped with the Same Covariance},
+  pdfauthor={Dave Goel}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\theoremstyle{plain}
+\newtheorem*{theoremA}{Theorem A}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Id}{I}
+\newcommand{\one}{\mathbf 1}
+\DeclareMathOperator{\TV}{TV}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\Law}{Law}
+\makeatletter\renewcommand{\paragraph}{\@startsection{paragraph}{4}{0pt}{0.6\baselineskip}{-0.6em}{\normalfont\itshape}}\makeatother
+
+\title[The cost of matching the covariance of a cube]{A Convex Body Almost Equal to a High-Dimensional Cube Can Be Almost Disjoint from Every Parallelepiped with the Same Covariance}
+\author{Dave Goel}
+\subjclass[2020]{Primary 52A23; Secondary 52A40, 60E15, 94A17}
+\keywords{covariance matrix, total variation distance, log-concave measures, convex bodies, cube, parallelepipeds, isotropic position, differential entropy, stability, extremal strips, Gaussian variational formula}
+
+\begin{document}
+
+\maketitle
+
+\begin{center}
+\vspace{-1.2\baselineskip}
+\footnotesize $\vphantom{1}$\href{https://doi.org/10.5281/zenodo.25678900}{December 27, 2026, 07:50 UTC}\footnotemark[1] \textperiodcentered{} \href{https://mathpreprints.org/HDXSQ.FCQJP}{mathpreprints.org/HDXSQ.FCQJP}
+\end{center}
+\vspace{0.5\baselineskip}
+
+\begin{abstract}
+Let $d$ be the infimum of the total variation distances from a centered full-dimensional log-concave law on $\mathbb R^n$ to the uniform laws on centered parallelepipeds, and let $d_c$ be the infimum over those parallelepipeds only whose uniform law has the same covariance as the given law. We show that $d_c\le C\sqrt n\,d\,\min(n,\log(e/d))$ with an absolute constant $C$, and that this order is sharp up to the trivial bound $d_c\le1$. In particular there are origin-symmetric convex bodies with $d\to0$ and $d_c\to1$ as $n\to\infty$. They almost coincide with a parallelepiped and are almost disjoint from every centered parallelepiped with the same covariance. When $\sqrt n\,d\log(1/d)$ tends to a positive limit $b$ and $d\to0$, we express the largest possible limit of $d_c$ by a variational formula for Gaussian vectors. For $b\le1$ this limit is $1-\mathbb E\exp(-b|g|/(2\sqrt3))$ with a standard normal variable $g$. It is attained by cubes without two suitable opposite caps. We characterize all sequences that attain it. The entropy of these laws exceeds that of a uniform parallelepiped with the same covariance by at least $(2/5-o(1))\,d\log(1/d)$, and the constant $2/5$ is sharp.
+The second moment estimates behind these results also solve an extremal problem in the cube $[-1,1]^n$ for $n\ge2$. Among all convex bodies that fill a given, sufficiently small fraction of the cube, exactly the centered strips $\{|x_i\pm x_j|\le s\}$ along a diagonal of a coordinate square have the largest trace of the covariance matrix. The threshold for the fraction does not depend on the dimension, no symmetry is assumed, and we prove stability with sharp powers. If the covariance matrix of a centered log-concave law is a multiple of the identity, then its total variation distance to a given centered cube with the same covariance is comparable to its probability of lying outside that cube.\footnotemark[2]
+\end{abstract}
+\footnotetext[1]{\raggedright Public chronology (UTC; \href{https://mathpreprints.org/HDXSQ.FCQJP}{mathpreprints.org/HDXSQ.FCQJP} and \href{https://github.com/david44hello/paper_covariance_matching_near_cube/tree/main/timestamps}{timestamp proofs}):
+\begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0.2pt,parsep=0pt]\raggedright
+\item \textbf{2026-12-27, 07:50 UTC} --- v1: \href{https://doi.org/10.5281/zenodo.25678900}{doi:10.5281/zenodo.25678900} (latest \href{https://doi.org/10.5281/zenodo.25678899}{25678899}) \textperiodcentered{} \href{https://github.com/david44hello/paper_covariance_matching_near_cube/tree/v1}{GitHub v1}
+\end{itemize}}
+\footnotetext[2]{\raggedright \mathchardef\UrlBigBreakPenalty=10000 \renewcommand{\UrlFont}{\ttfamily\scriptsize}Lean source link (when available): \url{https://github.com/david44hello/paper_covariance_matching_near_cube/tree/main/lean}}
+\setcounter{footnote}{2}
+
+\section{Introduction}
+
+Write $Q=Q_n=[-1,1]^n$ for $n\ge1$. A convex body is compact, convex and has nonempty interior, and $U_K$ is the uniform probability law on the convex body $K$. We identify laws with their random vectors. The total variation distance $\TV(\mu,\nu)$ is the supremum of $|\mu(B)-\nu(B)|$ over Borel sets $B$. A law with finite second moments is centered if its mean is zero. A centered parallelepiped is an image $AQ$ with $A\in{\rm GL}(n)$. Its uniform law has covariance $AA^\top/3$. We write $C,c$ for positive absolute constants that may change between occurrences, and we indicate any dependence by subscripts.
+
+For a centered full-dimensional law $Y$ on $\R^n$ with finite second moments put
+\begin{equation}\label{eq:distances}
+\begin{aligned}
+ d(Y)&=\inf\{\TV(Y,U_{AQ}):A\in{\rm GL}(n)\},\\
+ d_c(Y)&=\inf\{\TV(Y,U_{AQ}):A\in{\rm GL}(n),\ \Cov U_{AQ}=\Cov Y\}.
+\end{aligned}
+\end{equation}
+Thus $d(Y)$ is the distance to the nearest centered parallelepiped, and $d_c(Y)$ admits only the parallelepipeds that have the covariance of $Y$. Clearly $d(Y)\le d_c(Y)\le1$. Neither number changes under invertible linear maps. If $\Cov Y=\Id/3$, then the parallelepipeds in the definition of $d_c(Y)$ are the rotated cubes $OQ$ with $O$ in the orthogonal group $O(n)$. For a convex body $K$ with centroid zero we write $d(K)=d(U_K)$ and $d_c(K)=d_c(U_K)$.
+
+\paragraph{The cost of matching the covariance.}
+An isotropic law, that is, a centered law whose covariance is a multiple of the identity, is often compared with the rotated cubes that have the same covariance. We ask how much is lost by this restriction when the law is close to the uniform law on some parallelepiped.
+
+\begin{theoremA}
+\textup{(i)} There is an absolute constant $C$ such that for every $n\ge1$ and every centered full-dimensional log-concave law $Y$ on $\R^n$, with $d=d(Y)$,
+\[
+ d\le d_c(Y)\le C\min\{1,\sqrt n\,d\min(n,\log(e/d))\},
+\]
+where the right side is zero for $d=0$.
+
+\textup{(ii)} There is an absolute constant $c>0$ with the following property. For every sequence $0<a_n<1$ tending to zero there are origin-symmetric convex bodies $K_n$ in $\R^n$ such that $d(K_n)/a_n\to1$ and
+\[
+ d_c(K_n)\ge c\min\{1,\sqrt n\,a_n\min(n,\log(e/a_n))\}
+\]
+for all sufficiently large $n$. If $\sqrt n\,a_n\log(1/a_n)\to\infty$, then $d_c(K_n)\to1$ for these bodies.
+\end{theoremA}
+
+Part (i) is Theorem~\ref{th:matched}, and part (ii) is contained in Theorem~\ref{th:rotation}. For convex bodies $K$ and $P$ we have the overlap formula
+\begin{equation}\label{eq:overlap}
+ 1-\TV(U_K,U_P)=\frac{|K\cap P|}{\max(|K|,|P|)} .
+\end{equation}
+For $a_n=1/\log n$, say, the bodies $K_n$ therefore almost coincide with a centered parallelepiped, and they are almost disjoint from every centered parallelepiped $P$ with the same covariance. The same holds for the translates of $P$, since $|K_n\cap(P+v)|\le|K_n\cap P|$ for origin-symmetric $K_n$ and $P$ by the Brunn--Minkowski inequality.
+
+Up to a linear map, $K_n$ is the cube without the two opposite caps on which $|x_1+\cdots+x_n|$ is largest. These caps contain a small part $a_n$ of the volume, but they lie far out along a long diagonal. Removing them lowers the variance in this direction by an amount of order $a_n\min(n,\log(1/a_n))$. If the cube is compressed slightly along the diagonal until it has the new covariance, then every pair of faces moves a little, and in total variation the $n$ small errors add up. The proof shows that changing the orientation cannot prevent the loss of overlap.
+
+\paragraph{The transition.}
+By Theorem~A the restriction costs nothing in the limit if $\sqrt n\,d\log(e/d)\to0$, and it can cost everything if this quantity tends to infinity, even when $d\to0$. Now let $Y_n$ be centered full-dimensional log-concave laws in $\R^n$ with $d_n=d(Y_n)>0$, $d_n\to0$ and $\sqrt n\,d_n\log(1/d_n)\to b\in(0,\infty)$. Theorem~\ref{th:envelope} shows that $1-\Psi(b)$ is the largest possible limit of $d_c(Y_n)$. Here $\Psi(b)$ is given by an infimum over finite matrices of suprema of Gaussian expectations. It is defined at the beginning of Section~\ref{sec:envelope}. We evaluate it in an initial range of $b$. In particular, Theorem~\ref{th:profile} gives
+\begin{equation}\label{eq:introprofile}
+ \limsup_{n\to\infty}d_c(Y_n)\le1-\E\exp\left(-\frac{b\,|g|}{2\sqrt3}\right)\qquad(0<b\le1),
+\end{equation}
+where $g$ is a standard normal variable. We say that a sequence attains this bound if $d_c(Y_n)$ converges to the right side. Cubes without two suitable opposite caps attain it, and Proposition~\ref{prop:rigidprofile} characterizes all sequences that do. For large $b$ such cubes are no longer extremal. For them the limit of $1-d_c(Y_n)$ is at least of order $1/b$, while $-\log\Psi(b)$ is of order $b^{2/3}$. We do not evaluate $\Psi(b)$ explicitly outside the range of Theorem~\ref{th:profile}.
+
+\paragraph{Entropy.}
+For a log-concave law $Y$ with a density on $\R^n$ let $\mathsf h(Y)$ denote its differential entropy in natural logarithms relative to Lebesgue measure. Define the affine entropy gap by
+\begin{equation}\label{eq:gapdef}
+ G(Y)=2\mathsf h(Y)-n\log12-\log\det\Cov Y .
+\end{equation}
+This is twice the difference between the entropy of $Y$ and the entropy of a uniform law on a parallelepiped with the same covariance. If $Y$ is even and $d(Y)$ is smaller than an absolute constant, then $d_c(Y)\le C\min\{1,\sqrt n\,G(Y)\}$ by Theorem~\ref{th:gap}, and the factor $\sqrt n$ has the right order by Theorem~\ref{th:rotation}. So a small entropy gap alone does not force an isotropic law to be close to a rotated cube. For every sequence that attains the bound \eqref{eq:introprofile} we have $G(Y_n)\ge(4/5-o(1))\,d_n\log(1/d_n)$, and the constant $4/5$ is sharp (Corollary~\ref{cor:price}).
+
+\paragraph{The largest covariance trace at small volume.}
+The proofs start from estimates for the first and second moments of log-concave laws inside the cube. They also solve the following extremal problem. Let $X$ have the law $U_Q$, and let $Y$ have a log-concave probability density $f$ relative to $U_Q$, extended by zero outside $Q$. We use $\E$ for expectation under cube probability or under the law of a specified random variable, and $\E_f$ for expectation under the density $f$. The variable under $\E_f$ is denoted by $X$ or by $Y$, so $\E_f\,\varphi(X)=\E_f\,\varphi(Y)=\E\,\varphi(Y)$. Set
+\begin{equation}\label{eq:basic}
+ m=\E Y,\qquad \Sigma=\Cov Y,\qquad Z=n-3\tr\Sigma,\qquad
+ J(f)=\E(\sqrt{f(X)}-1)^2 .
+\end{equation}
+Since $\Cov X=\Id/3$, the number $Z$ is the loss of the trace of $3\Sigma$ in comparison with the cube. The squared Hellinger distance $J$ uses the integral of the squared difference of square roots of densities, without a factor of one half, and is independent of the common dominating measure. We use $\|\cdot\|_{\rm F}$ and $\|\cdot\|_{\rm op}$ for the Frobenius and Euclidean operator norms.
+
+For $0<p<1$ and $n\ge2$ put $r=1-\sqrt{1-p}$ and define
+\begin{equation}\label{eq:strips}
+\begin{gathered}
+ D_{ij}^\pm=Q\cap\{|x_i\pm x_j|\le 2r\}\quad(i\ne j),\\
+ d_\Delta=\min_{i\ne j,\,\pm}\TV(Y,U_{D_{ij}^\pm}),\qquad
+ Z_\Delta=\frac{4r^2(1-r)^2}{p}.
+\end{gathered}
+\end{equation}
+Each strip $D_{ij}^\pm$ has volume fraction $p$ in the cube and satisfies $Z=Z_\Delta$ for its uniform law, as computed in Section~\ref{sec:diagonal}.
+
+\begin{theorem}\label{th:small}
+There are absolute constants $p_0\in(0,1)$ and $c>0$ with the following property. Let $n\ge2$, let $K$ be any convex body contained in $Q_n$ with volume fraction $p=|K|/2^n\le p_0$, and let $Y$ have the law $U_K$. Then
+\[
+ p Z\ge 4r^2(1-r)^2+c p^2 d_\Delta^2
+\]
+The trace of the covariance of $U_K$ equals that of the strips $D_{ij}^\pm$ precisely when $K$ is one of these strips. Neither exponent two in the stability term can be decreased while keeping the other fixed.
+\end{theorem}
+
+We have $Z_\Delta\le p$, while the coordinate strip $\{|x_i|\le p\}$ of the same volume has $Z=1-p^2$. For a centered uniform law $pZ$ equals the integral of $3|x|^2-n$ over the excluded set in cube probability. We do not solve the exact trace problem at intermediate volumes, and we give no numerical value for $p_0$.
+
+Here is the density version of the result.
+\begin{theorem}\label{th:strips}
+Let $n\ge2$ and $0<p\le1$, and let $Y$ have a log-concave density $f$ relative to $U_Q$ with $f\le1/p$ almost everywhere on $Q$. Then
+\[
+ Z\ge c p J(f).
+\]
+If $p\le p_0<1$, then
+\[
+ Z\ge\min\{c J(f),\, Z_\Delta+c p d_\Delta^2\}.
+\]
+The constants $c,p_0$ are absolute. For centered $Y$ both estimates hold with $\TV(Y,X)$ in place of $J$. In particular, for $p\le p_0$ the second term alone is a lower bound if $\TV(Y,X)\ge C\sqrt p$, or if $Y$ is centered and $\TV(Y,X)\ge C p$, with $C$ sufficiently large and $p_0$ sufficiently small.
+\end{theorem}
+Indeed the last implications use $J(f)\ge\TV(Y,X)^2$ by Cauchy--Schwarz, $Z_\Delta\le p$, and $d_\Delta\le1$. For the uniform law on $K$ we have $\TV(U_K,U_Q)=1-p$, which gives the inequality in Theorem~\ref{th:small} on reducing $p_0$.
+
+The term $cJ(f)$ in the minimum cannot be omitted, even if the maximum of $f$ equals $1/p$. Fix $0<p<1$ and consider relative densities proportional to $e^{-t\|x\|_\infty}$ on $Q$ for $t\ge0$. If $R=\|X\|_\infty$, the maximum is $1/\E e^{-tR}$, increasing from one to infinity. Its value is $1/p$ for some $t=t_n\to\log(1/p)$ by $R\to1$ in probability and bracketing. Thus the densities converge to one in mean absolute deviation. Also
+\[
+ Z=n\frac{\E[(1-(1+2/n)R^2)e^{-t_n R}]}{\E e^{-t_n R}}\longrightarrow0 .
+\]
+Indeed given $R$ and the maximizing index the other coordinates are independent uniforms on $[-R,R]$. The parenthesis has mean zero. Both functions of $R$ have bounded Lipschitz constants for fixed $p$, so the numerator before multiplication by $n$ is $O_p(\Var R)=O_p(n^{-2})$, where the subscript indicates dependence on $p$.
+
+\paragraph{Stability away from nearly parallel pairs.}
+Fix $0<\rho<1$. Say the pair condition holds if every two distinct coordinates of $Y$ have correlation of absolute value at most $\rho$, with no restriction when $n=1$.
+\begin{theorem}\label{th:hellinger}
+For every $n\ge1$ and every law $Y$ with a log-concave density $f$ relative to $U_Q$ under the pair condition,
+\[
+ J(f)\le C_\rho Z .
+\]
+\end{theorem}
+
+\begin{theorem}\label{th:linear}
+Under the same assumptions, with $m=\E Y$,
+\[
+ \E |f(X)-1-3m\cdot X|\le C_\rho Z,\qquad
+ \TV(Y,X)\le C_\rho (Z+|m|).
+\]
+\end{theorem}
+Only the parameter $\rho$ enters these constants. In the first inequality of Theorem~\ref{th:linear} a first-order correction is necessary. Tilting the uniform law on an interval by $e^{t x}$ changes its mean by $t/3+O(t^3)$ and its total variation distance from uniform by order $|t|$, with $Z$ of order $t^2$.
+
+\paragraph{Escape from the cube.}
+In the next theorem the law need not be supported in the cube.
+\begin{theorem}\label{th:escape}
+Let $Y$ have any centered full-dimensional log-concave law on $\R^n$ with coordinate variances $1/3$ and satisfying the pair condition, and let $X$ have the law $U_Q$. Put $\Sigma=\Cov Y$, $\epsilon=\Pr(Y\notin Q)$ and $\epsilon_i=\Pr(|Y_i|>1)$. Then
+\[
+ \epsilon\le \TV(Y,X)\le C_\rho\epsilon .
+\]
+For $\epsilon$ sufficiently small depending only on $\rho$ we also have
+\[
+ \sum_i\epsilon_i+\|3\Sigma-\Id\|_{\rm F}^2\le C_\rho\epsilon .
+\]
+For such $\epsilon$ we have $G(Y)\le C_\rho\epsilon$, and if $Y$ is even, then also $c\, d(Y)\le G(Y)$ with $c$ absolute.
+\end{theorem}
+For a log-concave law of mean zero and covariance $\Id$, scaling gives the same comparison with the cube $[-\sqrt3,\sqrt3]^n$ in any orthonormal frame. The constant is then absolute, because all pair correlations are zero. For a centered full-dimensional law $Y$ with finite second moments put
+\begin{equation}\label{eq:leastescape}
+ e_c(Y)=\inf\{\Pr(Y\notin AQ):A\in{\rm GL}(n),\ \Cov U_{AQ}=\Cov Y\} .
+\end{equation}
+We call this the least probability of escape. By Theorem~\ref{th:escape} we have $e_c(Y)\le d_c(Y)\le C e_c(Y)$ for every centered full-dimensional log-concave law $Y$.
+
+\paragraph{What was known, and what this paper adds.}
+The sharp slicing conjecture for symmetric convex bodies and its entropy form, which says that $G(Y)\ge0$ for every even log-concave law $Y$, are Conjectures~1 and~4(ii) of Fradelizi and Mar\'in Sola \cite{FMS}. They concern the determinant of the covariance. We do not resolve them.
+
+The closest earlier result is our local theorem \cite[Theorem~1.1]{LocalTV}. It says that $G(Y)\ge c\,d(Y)$ for every even log-concave law with $d(Y)\le\delta$, where $c,\delta>0$ are absolute constants. All centered parallelepipeds are admitted there. The discussion after \cite[Theorem~1.2]{LocalTV} mentions that a cube can lose two opposite caps at little cost in volume, and that the nearest parallelepiped need not have the covariance of the law. The present paper determines the price of prescribing this covariance. We use \cite[Theorem~1.1]{LocalTV} for the entropy of even laws in Theorems~\ref{th:escape} and~\ref{th:gap}, and we compare a linear image of the cube with the cube itself by \cite[Lemma~9.2]{LocalTV}. For the trace, \cite[Theorems~1.3 and 11.1]{LocalTV} deal with convex subsets of nearly full volume. Under invariance by each coordinate reflection a coordinate strip is optimal at every volume by \cite[Theorem~1.4]{LocalTV}. Individual coordinate reflections need not preserve our diagonal strips.
+
+In \cite{Stability} we compared the entropies per dimension of an even isotropic law and of the cube. We use its theorem on splitting off uniform marginals \cite[Theorem~1.2]{Stability}. From \cite{Projection} we use the comparison at midpoints and the transport estimate between sections \cite[Lemmas~3.1 and~4.1]{Projection}. Nayar and Tkocz \cite[Theorem~1]{NT} proved that coordinate strips are extremal for dilations, for certain product measures and among the sets that contain with every point $x$ the box $\prod_i[-|x_i|,|x_i|]$. Diagonal strips do not have this property for $p<1$. In robust estimation of affine cubes, Jia, Kothari and Vempala discuss a total variation upper bound in terms of row errors \cite[Lemma~1.2]{JKV} and analyze face tests after reducing the true rotation to the identity \cite[Section~4]{JKV}.
+
+\paragraph{Method.}
+Sections~2 to~8 estimate the first and second moments of log-concave laws in the cube. Section~\ref{sec:diagonal} treats the diagonal strips and Section~\ref{sec:escape} the escape from the cube. Sections~\ref{sec:matched} to~\ref{sec:rotation} prove Theorem~A and the bound in terms of the entropy gap. Sections~\ref{sec:transition} to~\ref{sec:envelope} treat the transition. The estimates for sections and for conditional laws use the Poincar\'e inequality of Song and Zhang \cite[Theorem~6.1]{SZ}, whose constant does not depend on the dimension, both directly and through \cite{Projection} and \cite{LocalTV}. Theorems~\ref{th:small} to~\ref{th:escape} and Theorem~\ref{th:gap}, and the statements that use them, depend on this recent preprint. The distance conclusions in Theorem~A do not require this input.
+
+Several estimates below adapt earlier arguments. For the exponential
+section profiles in Section~\ref{sec:core} we use the midpoint method in the proof
+of \cite[(4.4)]{Stability}. The induction and the rescaled inner box
+in Section~\ref{sec:induction} adapt \cite[Lemmas~2.2 and 4.1]{LocalTV}, using affinity
+for general densities. The joint tail estimate in Section~\ref{sec:escape} uses
+the idea of \cite[Section~7]{LocalTV}. In Sections~\ref{sec:matched} and~\ref{sec:profile} we extend
+the random partition argument of \cite[Section~11]{LocalTV} for
+fourth moments of quadratic forms to higher moments, retaining
+operator norm dependence in Section~\ref{sec:profile}.
+
+\paragraph{Conventions.}
+Sequences in the transition and sharpness results are indexed by all sufficiently large dimensions $n$. Use $\lesssim$ for an inequality up to such a constant and $\asymp$ for the two-sided comparison. For numerical sequences $\sim$ denotes ratio tending to one. We use the upper semicontinuous log-concave representative of each density, including marginal densities at endpoints of their supports. This is obtained by closing the epigraph of the negative logarithm on the interior and taking the density to be zero outside the closed support. Density bounds and suprema are taken in the essential sense. We use coordinatewise application of scalar functions to vectors. Over the interior of a positive marginal, use conditional densities obtained by normalizing the sections of the log-concave representative. In this interior, products of the marginal density and conditional integrals equal the unnormalized section integrals. Set these products to zero at zero marginal density. Endpoint values of conditional laws are never needed and may be set arbitrarily. In dimension zero use the unit point mass, zero covariance norm and empty sums zero. Several letters, among them $A$, $B$, $D$, $H$, $L$, $M$, $P$, $R$, $T$, $V$, $W$ and $Z$, are used again with another meaning in some later sections. They are defined there.
+
+\section{Marginal densities and nearly parallel pairs}
+We work with $Y$ supported on $Q$ unless specified otherwise. Write $f_i$ for the marginal density relative to uniform interval probability and $M_i(t)=\E[Y_{-i}\mid Y_i=t]$, where $-i$ omits coordinate $i$. Fix $B$ a sufficiently large absolute constant. Put
+\[
+ z_i=1-3\E Y_i^2+B m_i^2,\quad z=\sum_i z_i,\qquad
+ D=3|X|^2-n,\qquad \mathcal T(g)=-\E[D g(X)] .
+\]
+
+\subsection*{Compactness in fixed dimension}
+In a fixed dimension, if log-concave probability measures with densities converge weakly to a law whose support spans the affine space, then their densities are uniformly bounded along the tail of the sequence and converge locally uniformly on the interior of the limiting support. Indeed take a simplex of support points and small balls around them with positive limiting mass. In each ball choose a point with density bounded below. Their convex hull contains a common ball on which all the densities are bounded below. Integrate the midpoint inequality with this ball and an arbitrary other point to bound the densities above everywhere, and thus also the limiting density. The limiting support is convex, by applying Pr\'ekopa's theorem to the masses of balls of any fixed radius as functions of the center and passing to the limit, since sphere boundaries are null. Around any compact interior set choose finitely many such small balls whose convex hull surrounds the set even for arbitrary choices of one point from each. The same argument gives uniform lower bounds on the compact set, hence local equicontinuity by concavity of the logarithms on larger compact sets. This proves the convergence and gives the log-concave representative.
+For a limit uniform on a cube, the supremum of the relative densities on that cube is at most $1+o(1)$, by extending logarithmic secants from zero through the cube of half the size. We also use that centered log-concave variables of variance at most one have uniformly exponential tails. Continue the logarithmic secant of the survival probability between $-2$ and $2$, using Chebyshev's inequality, and reflect.
+
+\begin{lemma}\label{lem:scalar}
+For any log-concave $W$ with a density supported on $[-1,1]$,
+\[
+ 3\E W^2-1\le(3-\kappa_0)(\E W)^2
+\]
+with some absolute $\kappa_0>0$. Thus $Z\le z\le C Z$ and $z_i\ge m_i^2$. When $z_i$ is small the marginal has the following form for $|x|<1$
+\[
+ f_i(x)=e^{h_i+s_i x}(1-u_i(x)),\qquad
+ |h_i|+s_i^2+\E u_i(X_i)\le C z_i,\qquad
+ 0\le u_i(x)\le\min\{1,C z_i/(1-|x|)\}.
+\]
+Here $-\log(1-u_i)$ is convex with minimum zero at zero, allowing $+\infty$.
+\end{lemma}
+\begin{proof}
+As in \cite[Lemma~2.1]{LocalTV}, compare with the exponential tilt on the full interval of equal mean. Log-concavity puts the positive part of the density difference on an interval. Testing against the monic quadratic vanishing at its two endpoints, using equal mass and mean, gives the larger second moment to the exponential, strictly unless identical almost everywhere. For tilt parameter $t\ne0$ the variance $1/t^2-1/\sinh^2 t$ is strictly below $1/3$. For $|t|<\sqrt3$ compare the series for $\sinh^2t$ and $t^2/(1-t^2/3)$, since the successive coefficient ratios starting at degree two are at most $1/3$ with strict inequality after the first. For larger $|t|$ the inequality is immediate. The ratio of $3\E W^2-1$ to the squared mean for this exponential tends to $6/5$ at zero by Taylor expansion and to two at either infinity. This proves the first bound by continuity, including the zero-mean case directly.
+
+When $z_i\to0$, compactness gives convergence of the corresponding marginal to the uniform law since this is the only log-concave law on the interval with mean zero and variance $1/3$. Its relative density has supremum at most $1+o(1)$ as above. Take a supporting line $h_i+s_i x$ of $\log f_i$ at zero. The two coefficients tend to zero by interior convergence. Dropping subscripts, put $u=1-f e^{-h-sx}$. Then $u$ tends to zero in mean and locally uniformly in the interior. We have
+\[
+ \E[(3X_i^2-1)u(X_i)]\ge c\E u(X_i).
+\]
+Indeed $u$ increases away from zero on each side. On the positive half, a level interval $[t,1]$ has score integral $t(1-t^2)\ge t(1-t)$. Levels above $u(1/16)$ thus pay at least $1/16$ times their mass. Convexity of $-\log(1-u)$ and smallness at $1/2$ give
+$u(1/16)\le u(1/2)/4\le\tfrac12\int_0^1 u$. Reflect for the negative half.
+
+Integrating the supporting exponential representation against $x$ and $1-3x^2$ gives
+$|s|\le C(|m_i|+\E u)$ and $1-3\E Y_i^2\ge c\E u-C s^2$ by Taylor expansion, since the error involving $u$ is $O(|s|\E u)$ after extracting the constant factor $e^h$. Square the first inequality and absorb $(\E u)^2$ in the second, taking $B$ large. Normalization gives $|h|\lesssim s^2+\E u$, and monotonicity on either side of zero bounds $u$ by $C\E u/(1-|x|)$.
+\end{proof}
+
+\begin{lemma}\label{lem:flat}
+Under the pair condition as $z\to0$, relative marginal densities on any one, two or three coordinates converge to one on compact interior boxes and have supremum at most $1+o(1)$. The bounds are uniform in the choice of coordinates. In particular the off-diagonal entries of $\Sigma$ are uniformly $o(1)$.
+\end{lemma}
+\begin{proof}
+Consider any sequence of pairs. Each limit has nonsingular covariance by the correlation bound and the marginal variances tending to $1/3$. Its two marginals are uniform. After regression on the first coordinate and whitening, the residual splits independently of the first coordinate by \cite[Theorem~1.2, (1.4)]{Stability}. A nonzero regression slope would make the second marginal a convolution of a density with a nondegenerate uniform interval, continuous on the whole line, which is impossible. Thus the limiting pair is a uniform product. Every triple limit now has covariance $\Id/3$, so all its marginals split by the same theorem. Use the compactness statement above for these fixed-dimensional limits. The same argument in dimension $n$ shows directly that $z=0$ under the pair condition implies cube uniformity.
+\end{proof}
+
+\begin{lemma}\label{lem:parallel}
+If a pair of coordinates has correlation $\gamma$ of absolute value at least $9/10$, then $s=\sqrt{1-\gamma^2}\le C Z$. If $f\le1/p$ with $0<p\le1$, then $s\ge p/\sqrt8$.
+\end{lemma}
+\begin{proof}
+Reflect to have $\gamma\ge9/10$. Put $V_i=(Y_i-m_i)/\sigma_i$ for $\sigma_i^2=\Sigma_{ii}$ and similarly for $j$. The density bound makes $|V_i-\gamma V_j|\le p/2$ have probability at most $\sigma_i/2\le1/2$ by slicing in coordinate $i$. The second moment of the difference proves the lower estimate.
+
+For the upper estimate we adapt the endpoint-slice contradiction
+in \cite[Lemma~13.1]{LocalTV} for symmetric sets of bounded dimension.
+Here we standardize the residual in two coordinates and choose the
+sign to handle a nonzero mean. A failure of the upper estimate gives a sequence with $z=o(s)$. A nonsingular pair limit is impossible by the pair argument of Lemma~\ref{lem:flat} applied to that pair alone, so $\gamma\to1$. By reflecting both together arrange
+$\gamma m_j/\sigma_j-m_i/\sigma_i\le0$. The pairs
+\[
+ (W,Y_j),\qquad W=(V_i-\gamma V_j)/s
+\]
+have subsequential limits with covariance $\operatorname{diag}(1,1/3)$ and zero means by the exponential tails. Their second marginal in the limit is uniform. Thus any such limit is a product $\nu\otimes U_{[-1,1]}$ by \cite[Theorem~1.2]{Stability}. Choose a continuity point $b>0$ of $\nu$ with positive upper tail and a constant $c_0>0$ with $\sqrt3c_0<b/2$.
+
+At $Y_j=t=1-c_0s$ the relative marginal density tends to one by Lemma~\ref{lem:scalar}. Yet the cube support and our sign choice give
+\[
+ W\le(1/\sigma_i-\gamma t/\sigma_j)/s\le\sqrt3 c_0+O(s+z/s)<b
+\]
+on this slice, using $\sigma_i^2,\sigma_j^2=1/3+O(z)$. The strict
+bound $W<b$ persists on a neighborhood since the upper bound is
+affine in $Y_j$. The profile restricted to $W\le b$ before projecting to $Y_j$ is log-concave and converges weakly to the constant $\nu((-\infty,b])$ relative to interval probability. This constant is positive by centering and strictly below one. Apply compactness and the secant argument after normalization to bound its supremum by that constant plus $o(1)$, contradicting the slice value.
+\end{proof}
+
+\section{The path estimates for conditional laws}
+For $n\ge2$ we explain how to use \cite[Lemma~4.1]{Projection} for densities. With one coordinate fixed at $t$, write $\mu_t$ for the conditional law of the remaining coordinates, $M(t)$ for its mean, and put a bar on the measure after subtraction of its mean. Let $[a,b]$ be a compact subinterval of the interior of the positive marginal, with $V=-\log f_i$ and $o=(a+b)/2$. Write $\gamma=(V(a)+V(b))/2-V(o)$ and
+$R=\max(1,\sup_{[a,b]}\|\Cov\mu_t\|_{\rm op})$.
+There is a coupling $(U,W)$ of the endpoint laws with
+\begin{align}
+ \Law((U+W)/2)&\le e^\gamma\mu_o,\label{eq:middensity}\\
+ \E|U-W|^2-|M(a)-M(b)|^2
+ &\le C R\left(\int_a^b\sqrt{(V'')_{\rm ac}}\,dt\right)^2 .       \label{eq:midcost}
+\end{align}
+Here $(V'')_{\rm ac}$ is the density of the absolutely continuous part of the second derivative measure. The left side of \eqref{eq:midcost} bounds $W_2^2(\bar\mu_a,\bar\mu_b)$ from above, where $W_2^2$ is the infimum of the mean squared Euclidean displacement over couplings.
+
+Indeed take $f$ proportional almost everywhere to $e^{-F}$ on $Q$ with convex lower semicontinuous $F$ of minimum zero, allowing $+\infty$. Such a representative follows by closure from the interior, and the density is bounded by the interior ball midpoint argument. Following the cube construction of \cite[Lemma~5.1, proof of Proposition~5.1(i)]{FMS}, lift to uniform measure on
+\[
+ \{(x,y): x\in Q,\ F(x)/N+\|y\|_\infty\le1,\ y\in\R^N\}.
+\]
+The horizontal densities proportional to $(1-F/N)_+^N$ converge uniformly for the chosen representative, by uniform scalar convergence on compact ranges and the common bound $e^{-F}$. Thus slice integrals and normalized conditional moments converge uniformly on compact interior intervals for the fixed dimension $n$. Slice masses are continuous and positive there, by log-concavity and integration. The additional covariance block on each section has norm at most $1/3$ and the mixed block vanishes. Apply the cited lemma to the lifted sections. Centering the two endpoints subtracts the same squared difference of
+means from every coupling cost. Project the endpoint coupling to the remaining horizontal coordinates, decreasing the centered cost and preserving midpoint domination. Pass along a subsequential weak limit on the compact cube. For a point chord take identical variables.
+
+For the curvature term, uniform convergence of the marginal potentials on larger compact intervals gives weak convergence there of the second derivative measures against continuous tests with compact support. For any finite partition into closed intervals $J$ of $[a,b]$, Cauchy and upper semicontinuity of mass on each closed $J$ bound the upper limit of the integrals of the square roots by
+$\sum_J\sqrt{|J|V''(J)}$.
+For the successive dyadic partitions these sums converge to the required integral by differentiation of measures. Indeed the piecewise constant square roots of cell averages converge almost everywhere and have bounded $L^2$ norms since each point is counted at most twice. This is the curvature approximation used in the proof of \cite[Lemma~4.1]{Projection}. It proves \eqref{eq:midcost} even for nonsmooth $f$.
+
+\section{Covariance and exponential moments on sections}\label{sec:core}
+
+Let $f_i$ be the density of $Y_i$ relative to uniform interval probability.
+In this section we consider sequences with $z\to0$ and all absolute
+pair correlations bounded by a fixed $\rho<1$. We prove
+\begin{equation}\label{eq:off}
+ A:=\sum_{i\ne j}\Sigma_{ij}^2\le C z
+\end{equation}
+for sufficiently small $z$ depending on $\rho$, and
+\begin{equation}\label{eq:mgf}
+ f_i(t)\,\E_f[\exp(u\cdot Y_{-i})\mid Y_i=t]
+      \le (1+o(1))\exp(|u|^2/6).
+\end{equation}
+In \eqref{eq:mgf} the bound is uniform in $i$, almost every $t$,
+and $u$ of norm bounded by any fixed constant. Subscript $-i$
+indicates omission of coordinate $i$. By Lemma~\ref{lem:flat} the
+off-diagonal entries of $\Sigma$ tend individually to zero uniformly
+over the pairs. The sum in \eqref{eq:off} requires more information.
+In dimension one the sum is empty and \eqref{eq:mgf} follows from
+Lemma~\ref{lem:flat}, so take $n\ge2$.
+
+\subsection*{Comparison with the section at zero}
+
+Let $I_i=\{t:f_i(t)\ge1/2\}$ and ignore its endpoints. It contains
+$[-3/4,3/4]$ for sufficiently small $z$. Put $V_i=-\log f_i$ and
+$w_i(t)=V_i(t)-V_i(0)+s_i t=-\log(1-u_i(t))$ with the slope of
+the supporting line to $\log f_i$ at zero.
+By Lemma~\ref{lem:scalar},
+\begin{equation}\label{eq:coreinterval}
+ \int_{I_i} w_i(t)\,dt+\Pr(Y_i\notin I_i)
+ +\sup_{[-3/4,3/4]} w_i\le C z_i,\qquad
+ \int_{-1}^1|f_i-1|\,dt\le C\sqrt{z_i}.
+\end{equation}
+Indeed $1-e^{-w_i}$ controls $w_i$ on $I_i$ where the latter is
+bounded, and is bounded below by a positive constant off $I_i$.
+For the last estimate expand the supporting exponential.
+
+Write $\mu_{i,t}$ for the conditional law on the remaining coordinates
+at $Y_i=t$, $M_i(t)$ for its mean and $\bar\mu_{i,t}$ for its
+translate to mean zero. Put $L=1+\|\Sigma\|_{\rm op}$.
+For $t\in I_i$ we have
+\begin{equation}\label{eq:coresection}
+ \|\Cov\mu_{i,t}\|_{\rm op}+|M_i(t)-m_{-i}|^2\le C L.
+\end{equation}
+To see this, for a unit vector $v$ set
+$U=v\cdot(Y_{-i}-m_{-i})/\sqrt L$.
+This scalar log-concave variable has mean zero and variance at most one.
+Its exponential moments at $\pm c$ for a small absolute $c>0$ are
+bounded by continuing the logarithmic secants of its two tail
+functions from $-2$ and $2$, using Chebyshev's inequality.
+Thus the two log-concave profiles
+\[
+ g_\pm(t)=f_i(t)\E_f[e^{\pm c U}\mid Y_i=t]
+\]
+have bounded integrals. Their product is at least $1/4$ on $I_i$.
+Each is therefore bounded below by a positive constant on a set
+of length at least $1/2$, by Markov's inequality on the other.
+Integrating the log-concavity inequality at midpoints between a
+fixed argument and this set bounds each supremum by an absolute
+constant. Dividing by $f_i(t)$ on $I_i$ and testing all $v$ proves
+\eqref{eq:coresection}. We will also use the bound on $g_\pm$ on the
+entire line. Its proof only requires a marginal bounded below on a
+fixed interval and a centered log-concave $U$ of bounded variance arising from a linear functional and a constant shift.
+
+Put $\beta_i=\Sigma_{-i,i}/\Sigma_{ii}$. We claim
+\begin{equation}\label{eq:corepath}
+ \int_{I_i}\left(
+ W_2^2(\bar\mu_{i,t},\bar\mu_{i,0})+
+ |M_i(t)-M_i(0)-\beta_i t|^2\right)\,dt\le C L z_i .
+\end{equation}
+Here $W_2^2$ denotes the least mean squared Euclidean displacement
+over couplings. We use the centered path and midpoint bounds of
+\cite[Lemma~4.1]{Projection} on sections in the forms
+\eqref{eq:midcost} and \eqref{eq:middensity}.
+For the first term on the positive side ending
+at $b$, the path estimate and \eqref{eq:coresection} bound the integral by
+\[
+ C L\int_0^b\left(\int_0^t \sqrt{(w_i'')_{\rm ac}(s)}\,ds\right)^2dt
+ \le 4 C L\int_{(0,b)} (b-s)^2\,d w_i''(s)
+ \le 8 C L\int_0^b w_i(t)\,dt .
+\]
+Here $(w_i'')_{\rm ac}$ denotes the density of the absolutely continuous
+part of the second derivative measure. For the first inequality after
+the integral write $F$ for the inner primitive. Integrating by parts
+with $b-t$ gives $\int F^2\le2\int(b-t)FF'$ and Cauchy gives the bound.
+One can first stop at any point short of $b$, dropping a nonpositive
+boundary term. The last estimate follows by integrating the hinges
+$(t-s)_+$ against $w_i''$, since $w_i(0)=0$ and its right slope there
+is nonnegative. Reflect for the negative side and use
+\eqref{eq:coreinterval}.
+
+For $s,t\in I_i$ with midpoint $o$, write
+$\gamma=(w_i(s)+w_i(t))/2-w_i(o)$. The midpoint of a coupled pair
+from $\mu_{i,s},\mu_{i,t}$ has law dominated by $e^\gamma\mu_{i,o}$
+for the coupling given by the midpoint bound. Its relative density
+minus one has squared integral at most $e^\gamma-1\lesssim\gamma$,
+since $\gamma$ is bounded. Cauchy against centered unit projections
+and \eqref{eq:coresection} give
+\[
+ |(M_i(s)+M_i(t))/2-M_i(o)|^2\le C L\gamma .
+\]
+On $[-1/2,1/2]$ the mean function thus differs from its endpoint
+chord by at most $C\sqrt{L z_i}$ uniformly. Indeed each argument
+is the midpoint of an endpoint and another argument there, so the
+supremum error is bounded by half itself plus $C\sqrt{L z_i}$.
+For all $t\in I_i$ apply the same midpoint estimate between zero
+and $t$, using $t/2\in[-1/2,1/2]$. With $v_i$ the chord slope this gives
+\[
+ |M_i(t)-M_i(0)-v_i t|\le C\sqrt L\,(\sqrt{z_i}+\sqrt{w_i(t)}).
+\]
+To identify the slope, pair with $Y_i-m_i$ and integrate.
+On $I_i$ the error is $O(\sqrt{Lz_i})$ by \eqref{eq:coreinterval}
+and boundedness of $f_i$. Off $I_i$ use Cauchy against unit projections
+of $Y_{-i}-m_{-i}$ with covariance norm at most $L$. The affine
+part there costs at most $C\sqrt L\,\Pr(Y_i\notin I_i)$ since
+$|M_i(0)-m_{-i}|+|v_i|\le C\sqrt L$. As $\Sigma_{ii}$ is bounded
+below, $|\beta_i-v_i|\le C\sqrt{L z_i}$. This proves \eqref{eq:corepath}.
+
+\subsection*{A mixed covariance in two orders}
+
+We use the transposition method of \cite[Section~3]{LocalTV}. One coordinate of a mixed covariance is replaced by a smooth test, then the matrix is transposed and the other coordinate is replaced.
+Choose a smooth odd function $h$ supported in $(-1/2,1/2)$ with
+$\E[X_i h(X_i)]=1/3$, acting coordinatewise on vectors. Regressing
+the conditional mean by \eqref{eq:corepath} gives
+\[
+ \big|\Cov_f(h(Y_i),Y_{-i})-\Sigma_{i,-i}\big|
+ \le C\sqrt{L z_i}+o(1)|\beta_i| ,
+\]
+viewing the vectors in the same order. Indeed
+$\Cov_f(h(Y_i),Y_i)/\Sigma_{ii}=1+o(1)$, and the contribution from
+outside $I_i$ to the regression error is bounded by Cauchy as above.
+
+For the transposed entries consider $\Cov_f(Y_i,h(Y_{-i}))$.
+On $I_i$ the conditional expectation of $h(Y_{-i})$ differs in
+vector $L^2(dt)$ by at most $C\sqrt{L z_i}$ from
+\[
+ g_i(t)=\int h(y+\beta_i t)\,d\mu_{i,0}(y)
+\]
+by \eqref{eq:corepath} and the Lipschitz bound. But
+$\sup_{|t|\le1}|g_i(t)-g_i(0)|\le o(1)|\beta_i|$.
+Indeed by Lemma~\ref{lem:flat} each one-coordinate marginal of
+$\mu_{i,0}$ tends uniformly in the indices to uniform probability
+in total variation, and the individual entries of $\beta_i$ tend
+uniformly to zero. The expectations of $h'(y_j+(\beta_i)_j t)$
+therefore tend uniformly to zero, since $h(1)=h(-1)$. Differentiate
+each component of $g_i$ and take the Euclidean norm.
+
+To include the exceptional part of this covariance write it as half
+the expected product of differences for two independent draws. When
+at least one of the conditioning coordinates lies outside $I_i$,
+Cauchy on every unit projection costs $O(\sqrt{L z_i})$. Indeed
+$\|\Cov_f(h(Y_{-i}))\|_{\rm op}\le C L$ by the Poincar\'e inequality
+of \cite[Theorem~6.1]{SZ} after whitening, since each unit projection
+of the test vector has uniformly bounded Lipschitz constant. Thus
+\[
+ |\Cov_f(Y_i,h(Y_{-i}))|\le C\sqrt{L z_i}+o(1)|\beta_i| .
+\]
+The two families of entries are transposes. Squaring and summing,
+using $\sum_i|\beta_i|^2\lesssim A$, gives $A\le C L z+o(1)A$.
+Since $L\le C+\sqrt A$, this proves \eqref{eq:off} and $L\le C$.
+
+\subsection*{From characteristic functions to exponential moments}
+
+For every $v\in\R^n$,
+\begin{equation}\label{eq:corefourier}
+ \left|\E_f e^{\mathrm i v\cdot Y}-\E e^{\mathrm i v\cdot X}\right|
+ \le C |v|(1+|v|)\sqrt z .
+\end{equation}
+Replace one coordinate at a time by an independent uniform. At step
+$i$ omit the factors already replaced, whose expectations have modulus
+at most one. The marginal error is at most $C|v_i|\sqrt{z_i}$ by
+\eqref{eq:coreinterval} after subtracting one from the exponential.
+The remaining term is the covariance, without complex conjugation,
+of $e^{\mathrm i v_i Y_i}$ with $U=\exp(\mathrm i\sum_{j>i}v_j Y_j)$.
+Center the first factor, now of modulus at most $2|v_i|$, and subtract
+from $U$ its conditional mean at $Y_i=0$. Off $I_i$ the error costs
+at most $C|v_i| z_i$. On $I_i$, by \eqref{eq:corepath} and $L\le C$,
+the integrated absolute deviation of the conditional mean of $U$ from
+its value at zero is at most $C|v|(\sqrt{z_i}+|\beta_i|)$.
+Sum by Cauchy using \eqref{eq:off} to obtain \eqref{eq:corefourier}.
+
+For $|u|$ bounded consider the laws of $(Y_i,u\cdot Y_{-i})$ and
+$(X_i,u\cdot X_{-i})$. Both are tight by the covariance and mean
+bounds. Along any convergent subsequence they have the same limit by
+\eqref{eq:corefourier} at every fixed frequency. The limiting second
+marginal is independent of the first and has subgaussian tails by the
+cube bound
+$\E e^{u\cdot X_{-i}}\le e^{|u|^2/6}$, obtained by multiplying
+$\sinh(t)/t\le e^{t^2/6}$ from the power series.
+
+The exponential of $u\cdot Y_{-i}$ is uniformly integrable along this
+subsequence. Indeed the upper survival function is log-concave and is
+bounded below at a fixed negative point by Chebyshev. At a large fixed
+positive continuity point the limiting subgaussian tail is small enough
+that the logarithmic secant has slope below $-2$ for all large indices.
+Continuing this secant bounds the rest of the tail. A zero survival
+value needs no continuation. It follows that the measures with relative
+densities
+\[
+ \frac{f_i(t)\E_f[\exp(u\cdot Y_{-i})\mid Y_i=t]}
+      {\E\exp(u\cdot X_{-i})}
+\]
+converge weakly to uniform interval probability. The densities are
+log-concave by Pr\'ekopa. Local uniform convergence in the interior
+and extension of the logarithmic secants bound their suprema by
+$1+o(1)$, as in Lemma~\ref{lem:flat}. This proves \eqref{eq:mgf},
+since a violating sequence would admit such a subsequence.
+
+\section{Compactly supported tests and conditional means}
+We keep a single fixed smooth odd test $h$ supported in $(-1/2,1/2)$ with $\E[X_i h(X_i)]=1/3$, chosen once for all dimensions. Constants may depend on this choice.
+We shall use a comparison of second moments which also gives a linear estimate for a first moment later on.
+
+\begin{lemma}\label{lem:test}
+Under the pair condition, for sufficiently small $z$ depending on $\rho$,
+\[
+ |\E_f(h(X)-X)|+
+ \|\E_f[h(X)h(X)^\top]-\E[h(X)h(X)^\top]\|_{\rm F}\le C_\rho z .
+\]
+\end{lemma}
+\begin{proof}
+The marginal expansion of Lemma~\ref{lem:scalar} gives $f_i(x)=1+s_i x+R_i(x)$ with $\E|R_i(X_i)|\le C z_i$. Thus $|\E_f(h(X_i)-X_i)|\le C z_i$ by normalization, and $|\E_f h(X_i)^2-\E h(X_i)^2|\le C z_i$ by evenness of the test square. Also $\sum_i(\E_f h(X_i))^2\le C z$.
+
+\medskip\noindent\textit{The interior square.}
+For $i\ne j$ write $V^{ij}$ for minus the logarithm of the relative pair density and $L_{ij}$ for the Lebesgue-normalized mass of its pure second derivative measure in coordinate $i$ over $[-1/2,1/2]^2$. We use the interior-square method of \cite[Section~3]{LocalTV}. In place of hypotheses on the full slice volumes, use \eqref{eq:corepath} and average the choice of endpoints. We claim
+\begin{equation}\label{eq:pure}
+ L_{ij}\le C(z_i+b_{ij}^2),\qquad \sum_{i\ne j} b_{ij}^2\le C z ,
+ \qquad b_{ij}^2=\int_{5/8<|t|<3/4}|M_i(t)_j-M_i(0)_j|^2\,dt .
+\end{equation}
+The sum follows from \eqref{eq:corepath} and \eqref{eq:off}, since $\sum_i|\beta_i|^2\lesssim A$. Choose $x_\pm=\pm t$ with $5/8<t<3/4$ so that $|M_i(t)_j-M_i(-t)_j|\le C b_{ij}$. Let $Q_\pm(s)$ be the quantiles of coordinate $j$ conditionally on $Y_i=x_\pm$, $0<s<1$. Put $V=V^{ij}$ and
+\[
+ d(s)=\tfrac12\big(V(x_+,Q_+(s))+V(x_-,Q_-(s))\big)
+       -V(0,(Q_+(s)+Q_-(s))/2)\ge0 .
+\]
+Substitution of the average quantile in the integral of $e^{-V(0,y)}$ gives
+\[
+ \int_0^1 e^{d(s)}
+  \frac{Q_+'+Q_-'}{2\sqrt{Q_+'Q_-'}}\,ds
+ \le \frac{f_i(0)}{\sqrt{f_i(t)f_i(-t)}}\le e^{C z_i}.
+\]
+Indeed $Q_\pm'=2f_i(x_\pm)e^{V(x_\pm,Q_\pm)}$, and the last bound follows from \eqref{eq:coreinterval}. First substitute on compact interior quantile intervals, then take limits.
+The ratio is $(1-u^2)^{-1/2}$ for $u=(Q_+'-Q_-')/(Q_+'+Q_-')$. Thus $\int(d+u^2)\le C z_i$. Unimodality of the conditional densities on $[-1,1]$ gives $\min(s,1-s)Q_\pm'(s)\le2$ by bounding the tail away from the mode. Therefore
+\[
+ \int_0^1\min(s,1-s)|Q_+'-Q_-'|\,ds\le C\sqrt{z_i}.
+\]
+On $[1/8,7/8]$, integrating the derivative between each point and a uniform argument and then averaging shows that $Q_+-Q_-$ differs from its mean by at most eight times this last bound. Its mean is bounded by $C b_{ij}$.
+
+By Lemma~\ref{lem:flat}, on this quantile interval both endpoints have $Q_\pm(s)=2s-1+o(1)$ and derivative bounded above and below by positive constants. Indeed the conditional densities converge uniformly on compact interiors and have supremum at most $1+o(1)$ relative to uniform. The segments $y=y_s(x)$ interpolating between the endpoints thus have slope $b_s$ with $b_s^2\le C(z_i+b_{ij}^2)$. For $|x|\le9/16$, the map $s\mapsto y_s(x)$ covers $[-9/16,9/16]$ with bounded derivative and inverse derivative. For smooth $V$, use
+\[
+ V_{xx}\le2\nabla^2V[(1,b_s),(1,b_s)]+2 b_s^2 V_{yy}.
+\]
+The integral in $x$ of the first term on $|x|\le9/16$ along each segment is bounded by $C d(s)$ by the triangular kernel at its midpoint. The full integral of $V_{yy}$ on the containing compact interior rectangle is bounded by interior secants, since $V$ is bounded on any fixed larger interior rectangle for $z$ sufficiently small. Change from $s$ to $y$ after integrating over $s$ to get \eqref{eq:pure}. For nonsmooth $V$ convolve on an interior neighborhood of the segments, holding the quantiles fixed. The midpoint deficits converge uniformly there, so pass to the weak limit on the larger open square. The bound holds also on a slightly enlarged closed square.
+
+\medskip\noindent\textit{Recovering the matrix.}
+Put $h_i=h(Y_i)$, $k_i=\one_{\{|Y_i|\le1/2\}}$. The rectangle comparison of \cite[Section~3]{LocalTV} gives
+\[
+ |(\E h_i h_j)(\E k_i k_j)-(\E h_i k_j)(\E k_i h_j)|\le C\sqrt{L_{ij}L_{ji}} .
+\]
+In fact the mixed difference of $V$ at the corners of a rectangle in the middle square is bounded by integrating the mixed derivative and using positive semidefiniteness and Cauchy. For mollifications first enlarge the square and then shrink to the closed square. Exponentiate using bounded $V$ and integrate the resulting difference of density products against $h(x)h(y)$ over the four scalar coordinates in the middle square. Also $\E k_i k_j\ge c$ by Lemma~\ref{lem:flat}.
+
+We have $\sum_{i\ne j}\Cov(k_i,h_j)^2\le C z$. Indeed the estimate for $\Cov(Y_i,h(Y_{-i}))$ in Section~\ref{sec:core} applies with $k_i$ in place of $Y_i$, using only boundedness of this scalar factor in the product of differences. Thus for $e_{ij}=\Cov(k_i,h_j)$ we have $|\E k_i h_j|\le|\E h_j|+|e_{ij}|$. Expanding and using the two summed square bounds gives
+\[
+ \sum_{i\ne j} \big((\E k_i h_j)(\E h_i k_j)\big)^2
+ \le 4\left(\sum_i(\E h_i)^2+\sum_{i\ne j}e_{ij}^2\right)^2=O(z^2).
+\]
+ By \eqref{eq:pure}, $\sum_{i\ne j} L_{ij}L_{ji}\le C z^2$ as well. This proves the lemma.
+\end{proof}
+
+\begin{lemma}\label{lem:diffuse}
+Along sequences with $z\to0$, $\max_{i\ne j}|\Sigma_{ij}|\to0$ and $\max_i\|f_i-1\|_\infty\to0$, we have
+\[
+ \sum_i\E|M_i(Y_i)-m_{-i}|^2\le o(1) z,\qquad
+ \sum_i\Var f_i(X_i)\le C z .
+\]
+For $n=1$ omit the maximum over distinct pairs.
+\end{lemma}
+\begin{proof}
+The one-dimensional case has no centroid terms. Lemma~\ref{lem:scalar} gives the variance estimate directly, using $u_i^2\le u_i$. The pair condition holds with $\rho=1/2$ eventually. We use the local midpoint comparison of \cite[Lemma~3.1, (M1)--(M2)]{Projection} as in \cite[Section~3]{LocalTV}. For a pair $s,t$ each uniform on the interval with their chord extended either way by its own length inside it, supplied by that lemma, put $o=(s+t)/2$ and $\gamma=(V_i(s)+V_i(t))/2-V_i(o)$. We apply (M2) there to the concave function $\E V_i(X_i)-V_i$ of uniform mean zero. Then
+\[
+ \E\gamma\le 2\E[(3X_i^2-1)V_i(X_i)]\le C z_i,\qquad
+ \inf_{b,v}\E|F(s)-b-vs|^2\le C\E|F(s)+F(t)-2F(o)|^2
+\]
+for any square-integrable vector function $F$. Indeed the supporting affine term integrates to zero and $\int w_i\lesssim z_i$ by \eqref{eq:coreinterval}. The oscillation of $V_i$ is uniformly $o(1)$. In particular $\sup\gamma=o(1)$.
+
+Apply the comparison to $F=M_i$ and $F(t)=\int h(y)\,d\mu_{i,t}(y)$. On the chosen chord the centered squared cost in \eqref{eq:midcost} is at most $C\gamma\log(e/\gamma)$. In fact in chord parameter $[0,1]$ the curvature measure of $V_i$ has mass bounded by a constant by the two exterior secants, and integral $2\gamma$ against $\min(u,1-u)$. Apply Cauchy with weight $\min(u,1-u)+\gamma$, using the continuous value zero for $\gamma\log(e/\gamma)$ and its positive powers at $\gamma=0$. The section covariance norms are bounded by \eqref{eq:coresection} and \eqref{eq:off}.
+For either test the difference of expectations under the midpoint law and the middle section in \eqref{eq:middensity} has norm at most $C\gamma\log(e/\gamma)$. Their difference has absolute mass $O(\gamma)$ and is dominated in absolute value by a constant times the middle section. Centered unit projections of the tests have uniformly exponential tails by the Poincar\'e inequality \cite[Theorem~6.1]{SZ} after whitening, since they have bounded Lipschitz constant. Indeed for such a centered test $U$ apply it to $|U|^j$ to obtain $\|U\|_{2j}\le\|U\|_j+Cj$, then iterate from the variance bound and use Markov. Split the signed integral at $C\log(e/\gamma)$.
+
+For the identity this gives summed squared regression errors $o(1)z$, since $\gamma^2\log^2(e/\gamma)=o(1)\gamma$. The same bounds hold in the marginal laws, which are comparable to uniform. The summed mean square of $d=M_i(s)-M_i(t)$ is consequently $O(z)$ on adding the regression slopes by \eqref{eq:off}. For $h$ the additional midpoint error from Taylor's theorem is at most
+\[
+ C\left((\textstyle\sum_j d_j^4)^{1/2}+\gamma\log(e/\gamma)\right)
+\]
+by separating the mean and centered displacement of the coupling in \eqref{eq:midcost}. Indeed in each coordinate the Taylor error is bounded by the expected squared displacement. Every $|d_j|=o(1)$ uniformly since each conditional scalar density is bounded by $1+o(1)$ relative to uniform by Lemma~\ref{lem:flat} and the lower marginal bound. Thus the same $o(1)z$ summed squared regression error holds for $h$.
+
+Finally replacing $Y_i$ by $h(Y_i)$ in a row of cross covariances with the other coordinates multiplies the regression term by $\Cov(h(Y_i),Y_i)/\Sigma_{ii}=1+o(1)$ and incurs an error bounded by a constant times the regression residual norm. First use identity tests, then transpose the mixed matrix and use $h$ tests. By \eqref{eq:off} the first matrix has squared norm $O(z)$ off diagonal, so the total squared change is $o(1)z$. Lemma~\ref{lem:test} gives squared off-diagonal norm $O(z^2)$ for the final covariance, including the product of the means by Lemma~\ref{lem:scalar}. Hence $A\le o(1)z$. Adding the regression slopes to the identity errors proves the assertion.
+\end{proof}
+
+\section{An induction with the square-root affinity}\label{sec:induction}
+\begin{proof}[Proof of Theorem~\ref{th:hellinger}]
+We prove $z\ge c J(f)$, with $c>0$ sufficiently small depending only on $\rho$. This suffices by Lemma~\ref{lem:scalar}. Start the induction in dimension zero with the unit point mass, taking empty sums zero.
+
+\medskip\noindent\textit{Conditioning on a coordinate.}
+For fixed $i$ let $g_{i,t}$ be the relative density on the complementary cube given $Y_i=t$, with value one on null slices. Put $J_i=\E(\sqrt{f_i(X_i)}-1)^2$. We have
+\begin{align}
+ \sum_i\big(J(f)-\E J(g_{i,Y_i})\big)
+ &=2\E\left[\sqrt{f(X)}\sum_i(\sqrt{f_i(X_i)}-1)\right]\notag\\
+ &\le 2\sqrt{J(f)\sum_i J_i}.                                      \label{eq:affinity}
+\end{align}
+The equality follows from $f=f_i g_{i,t}$ on each slice and integration against the marginal law of $Y_i$. The sum multiplying $\sqrt f$ has mean $-\sum_i J_i/2$ and variance at most $\sum_i J_i$ by independence under cube probability. Its mean contributes nonpositively. Apply Cauchy after centering. Also $J_i\le\Var f_i(X_i)$ since $|\sqrt x-1|\le|x-1|$.
+
+Choose a small fixed $\sigma>0$ depending on $\rho$. First consider the case in which $z$, the maximum absolute off-diagonal entry of $\Sigma$ and $\max_i\|f_i-1\|_\infty$ are all at most $2\sigma$. Omit empty maxima. On every slice at one coordinate the pair condition on the remaining coordinates holds almost everywhere, if $\sigma$ is sufficiently small. Indeed along any sequence with these three quantities tending to zero the coordinate variances tend to $1/3$, so we can use Lemma~\ref{lem:flat} for triples. Dividing each triple density by $f_i$ bounds the remaining conditional pair density by $1+o(1)$ relative to uniform square probability. Thus its total variation distance to the uniform square tends uniformly to zero, making every conditional correlation small. For at most two coordinates no such check is needed.
+
+Write $z(g)$ for the corrected trace computed with density $g$ in its respective cube. By conditioning and Lemma~\ref{lem:diffuse},
+\[
+ \sum_i\E z(g_{i,Y_i})
+ =(n-1)z+B\sum_i\E|M_i(Y_i)-m_{-i}|^2\le (n-1/2)z .
+\]
+Taking $\sigma$ small fixes this estimate and $\sum_i J_i\le C z$ uniformly. The induction hypothesis and \eqref{eq:affinity} give
+\[
+ (n-1/2)z\ge c n J(f)-C c\sqrt{J(f)z}.
+\]
+If $z<c J(f)$ this contradicts $C\sqrt c<1/2$. This proves the first case.
+
+\medskip\noindent\textit{Removing the end intervals.}
+For a general law under the pair restriction take $z$ sufficiently small depending only on $\sigma,\rho$, since $J\le2$. The case $z=0$ follows from Lemma~\ref{lem:flat}. Remove the end intervals where $f_i<1-\sigma$ in each coordinate, leaving a box $P$ of cube probability $v$. Write $l_i$ for the removed proportions in interval probability and $l=\sum_i l_i$. Then $l\le C z/\sigma$ by Lemma~\ref{lem:scalar}, since $e^{h_i+s_i x}=1+O(\sqrt z)$ and $u_i\ge\sigma/2$ on the removed part. Write $q=\Pr(Y\in P)$, and use primes for the law conditioned to lie in $P$ after rescaling $P$ to $Q$. Here $1-v,1-q=O(l)$. Removing the other end intervals at fixed coordinate $i$ decreases its relative marginal by at most $C l$ by the relative pair upper bounds of Lemma~\ref{lem:flat}. Hence
+\[
+ 1-\sigma-O(l)\le f_i'\le1+o(1)
+\]
+on the rescaled intervals. The primed off-diagonal covariances are $o(1)$ uniformly by the small removed mass, the bounded coordinates and Lemma~\ref{lem:flat}. Throughout, error terms tend to zero as $z$ does for fixed $\rho,\sigma$.
+
+Assign each removed point to its first removed coordinate $i$ and fix $Y_i=t$ in the corresponding intervals. Let $r$ denote the integral of $f$ over the other coordinates with the earlier restrictions imposed, in transverse cube probability. Thus $r\le1-\sigma$. Write $w$ for the mean of this restricted transverse law, taken as zero at zero mass. Jensen and \eqref{eq:mgf} give, for bounded $|u|$,
+\[
+ r\exp(u\cdot w)\le(1+o(1))\exp(|u|^2/6).
+\]
+For unit $u$ aligned with $w$ this yields $|w|\le C+\log(1/r)$ at positive $r$. If $r$ is bounded below we can take $u=3w$ and get $|w|^2\le(2/3)\log(1/r)+o(1)$. By Lemma~\ref{lem:scalar} on each remaining coordinate, the integral of $D$ times $f$ on this slice is at most
+\[
+ 2r+(3-\kappa_0)r|w|^2\le 2-\kappa\sigma+o(1)
+\]
+for some absolute $\kappa>0$. Indeed $r\log^2(1/r)$ tends to zero at zero, and elsewhere use $r\log(1/r)\le1-r$. These bounds include dimension zero for the remaining cube, with the mean vector then empty. Also $r|w|\le C$. Thus on summing, the removed part contributes a first moment of norm $O(l)$ and a $D$ integral at most $(2-\kappa\sigma+o(1))l$.
+
+Rescaling changes each point and its score $D$ by $O(l)$. Thus $|m-m'|\le C l$ and $z'\le C(z+l)$ by the preceding upper estimate. Consequently $|m'|=o(1)$ and the primed coordinate second moments are $1/3+o(1)$ uniformly. Undoing the rescaling sends $x_i$ to $c_i+(1-l_i)x_i$ where $|c_i|\le l_i$. The expected score change summed over coordinates is $-2l+o(l)$. The difference of the two centroid corrections $B|m|^2$ and $q B|m'|^2$ is $o(l)$. Hence
+\[
+ z\ge q z'+\tfrac12\kappa\sigma l .
+\]
+The case already proved in the same dimension applies to $f'$ for sufficiently small $z$. Finally $|J(f)-q J(f')|\le C l$ since the integral of $\sqrt f$ on $P$ is $\sqrt{qv}$ times the affinity of $f'$ to uniform, and on the complement it is at most $\sqrt{(1-q)(1-v)}$. Choosing $c$ sufficiently small last gives $z\ge c J(f)$ as claimed.
+\end{proof}
+
+\section{Approximating the density by an exponential tilt}\label{sec:tilt}
+
+We adapt the one-sided affine fit of \cite[Lemma~6.1]{LocalTV}.
+Here the reference is exponential, so we change the objective to
+center the positive density error and measure the retained levels
+under a product tilt. We keep the choice between two active constraints
+and the supporting line for the logarithm of the distribution function.
+
+Write $\mathcal T(g)=-\E[Dg]$ with $D=3|X|^2-n$ and, for $v\in\R^n$,
+write $P_v(x)=\exp(v\cdot x)/\E\exp(v\cdot X)$. The choice of the
+tilt below enforces a first moment condition on the positive part
+of the error. This is useful for identifying the slope later.
+
+\begin{lemma}\label{lem:tilt}
+Under the pair hypothesis of Theorem~\ref{th:hellinger}, there exists
+$v\in\R^n$ such that
+\begin{equation}\label{eq:tiltfit}
+ |v|^2+\E|f-P_v|+\E|f-1-v\cdot X|\le C_\rho Z .
+\end{equation}
+More precisely, fix a sufficiently small absolute $\delta>0$.
+For $Z>0$ sufficiently small in terms of $\rho,\delta$, we can take
+$t\in\R$ and $v$ with $|t|+|v|\le C_{\rho,\delta}\sqrt Z$ such that,
+putting
+\[
+ \begin{gathered}
+ l(x)=v\cdot x,\qquad P=e^{-t+l},\qquad w=(f-P)_+,\\
+ A_u=\{f>uP\},\quad a_u=\Pr(X\notin A_u)\quad(0<u<1),
+ \end{gathered}
+\]
+we have $\E[Xw]=0$, $a_u\le\delta$ and
+\begin{align}
+ \int_0^1 a_u\,du+\E(P-f)_+ &\le C_{\rho,\delta} Z,\label{eq:tiltomit}\\
+ \int_0^1\mathcal T(P\one_{A_u})\,du
+   &=\mathcal T(f)-\mathcal T(w)\le Z .\label{eq:tiltret}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+The case $Z=0$ follows from Theorem~\ref{th:hellinger} and
+Lemma~\ref{lem:scalar}. For $Z$ bounded below take $v=0$ in
+\eqref{eq:tiltfit}. In the remaining proof, constants may depend on
+$\rho$ and the fixed $\delta$ unless indicated. We have
+\[
+ J(f)\le C Z,\qquad \E|f-1|\le C\sqrt Z,\qquad
+ \sup_{|u|=1}\E[|u\cdot X|\,|f-1|]\le C\sqrt Z .
+\]
+For the last inequality, all unit projections of $Y$ have uniformly
+bounded second moments. Indeed their two tails at fixed large positive
+and negative arguments are small by the total variation estimate and
+the cube variance. Continuing the logarithmic secants for the two
+survival functions gives uniform exponential tails. Apply Cauchy--Schwarz
+to $|f-1|=|\sqrt f-1|(\sqrt f+1)$.
+
+\medskip\noindent\textit{The one-sided minimization.}
+Use the closed convex potential $g=-\log f$ everywhere with
+$-\log 0=+\infty$, using the chosen upper semicontinuous representative. We have $g(0)\le C\sqrt Z$, since the set where
+$f\ge1-C\sqrt Z$ has probability above $3/4$ for an appropriate
+constant, and we can take midpoints with its reflection.
+
+For $t>g(0)$ minimize over $v$ the convex functional
+\[
+ \E\big[f\,\phi(t-g-v\cdot X)\big],\qquad
+ \phi(s)=\begin{cases}s-1+e^{-s}&s>0,\\0&s\le0.\end{cases}
+\]
+Use zero where $f=0$. The functional is continuous since $\phi$ is
+Lipschitz and $f$ is bounded in fixed dimension. The latter follows
+by the midpoint bound against a ball on which $f$ is bounded below.
+It is coercive locally uniformly on compact $t$ intervals. Indeed
+on a small ball about zero, $f$ is bounded below and $g$ bounded, and
+$\phi(s)\ge s_+-1$. Any two distinct candidate minimizers give strict
+convexity on a neighborhood of zero where both arguments are positive.
+Thus the minimizer is unique and depends continuously on $t$ by
+compactness. Differentiation yields $\E[Xw]=0$ in the notation of
+the lemma. As $t\downarrow g(0)$ the minimum tends to zero by taking
+the negative of a supporting slope of $g$ at zero. Hence $\E w\to0$
+by Cauchy--Schwarz and $(1-e^{-s})^2\le2\phi(s)$ for $s>0$.
+
+For $0\le t\le1$ with $t>g(0)$ one has $|v|\le C\sqrt Z$. To see this,
+put $w_0=(1-e^{-t+l})_+$. We have $|\E[Xw_0]|\le C\sqrt Z$ since
+$|w_0-w|\le|f-1|$. On the other hand, for $v\ne0$ write $u=v/|v|$ and
+pair opposite values of $u\cdot X$ in $\E[-(u\cdot X)w_0]$.
+For $y=u\cdot X>0$ the difference of the values at $-y$ and $y$
+is at least $e^{-t}(1-e^{-|v|y})$. Also
+$\Pr(u\cdot X>1/\sqrt6)\ge1/24$ by symmetry and Cauchy--Schwarz on
+the second and fourth moments, which are $1/3$ and at most $1/3$.
+This gives a lower bound $c\min(|v|,1)$ and proves the assertion.
+
+For $t_*=C'\sqrt Z$ with $C'$ sufficiently large we therefore have
+$\Pr(f>P)>1-\delta$ and $\E w>Z$. Indeed with probability above
+$1-\delta$ both $g\le C\sqrt Z$ and $|l|\le C\sqrt Z$ by the preceding
+estimates and Markov's inequality. Choose $C'$ so the difference
+$f-P$ is at least $\sqrt Z$ there. The active probability $\Pr(f>P)$
+is continuous in $t>g(0)$, since $g+l=t$ in the support is a null
+level by convexity and strict inequality at zero. By continuity of
+the lesser of the two excesses we can choose $g(0)<t\le t_*$ with
+\begin{equation}\label{eq:tiltchoice}
+ \E w\ge Z,\qquad \Pr(f>P)\ge1-\delta,\qquad
+                 \text{at least one equality}.
+\end{equation}
+Even for negative $t$ we now have $|t|+|v|\le C\sqrt Z$. Indeed on the
+active set $l<t+\log f$. As $\Pr(f>1+C\sqrt Z)$ can be made arbitrarily
+small by a fixed choice of $C$, for $\delta<1/48$ we get
+$\Pr(l\le t+C\sqrt Z)>1-1/24$. The preceding projection bound forces
+$t+C\sqrt Z\ge |v|/\sqrt6$.
+
+\medskip\noindent\textit{Integration of the levels.}
+On its positive set, $w=f(1-\exp(-(t-g-l)))$ is log-concave, since the
+second factor is a positive concave increasing function of a concave
+argument. The positive set is convex, so $w$ is log-concave with its
+zero extension. Its first moment vanishes. Thus $\mathcal T(w)\ge0$
+by the scalar comparison applied to its normalized marginals.
+The decomposition
+\[
+ f=w+\int_0^1P\one_{A_u}\,du
+\]
+proves \eqref{eq:tiltret} since $\mathcal T(f)=Z-3|m|^2$.
+Each $A_u$ is convex with $a_u\le\delta$. We claim, with absolute
+constants for $\delta$ and then $Z$ sufficiently small,
+\begin{equation}\label{eq:tiltcharge}
+ \mathcal T(P\one_{A_u})\ge c a_u-C|v|^2 .
+\end{equation}
+Indeed $h=P\one_{A_u}/\E[P\one_{A_u}]$ is log-concave and close to
+uniform in total variation, since $\E|P-1|\le C(|t|+|v|)$ by the
+cube exponential bound. Each pair correlation is therefore less
+than $1/2$ in absolute value by boundedness of the coordinates.
+Also $J(h)\ge a_u$ on account of the omitted set. Applying
+Theorem~\ref{th:hellinger} with threshold $1/2$ gives
+\[
+ -\E[D h]\ge c a_u-B|\E[Xh]|^2 .
+\]
+The normalizer is bounded above and below absolutely. The unrestricted
+first moment of $P$ has norm at most $C|v|$ by
+$\|e^l-1\|_2\le C|v|$. The omitted first moment costs at most
+$C a_u^{3/4}$ by H\"older, since
+$\|(u'\cdot X)P\|_4\le C$ uniformly over unit vectors $u'$ by cube
+exponential moments. Take $\delta$ small to absorb $C a_u^{3/2}$.
+This proves \eqref{eq:tiltcharge}.
+
+Integrating and using \eqref{eq:tiltret} gives $\int_0^1 a_u\,du\le C Z$.
+Also
+\[
+ \E(P-f)_+=\int_0^1\E[P\one_{A_u^c}]\,du
+        \le C\int_0^1(a_u+|v|\sqrt{a_u})\,du\le C' Z
+\]
+by Cauchy--Schwarz. This proves \eqref{eq:tiltomit}.
+
+\medskip\noindent\textit{The other side of the error.}
+If $\E w=Z$ the two error bounds are already available. Otherwise
+$\Pr(f>P)=1-\delta$. Under the normalized tilt the function
+\[
+ S(y)=\E[P_v\one_{\{\log f-l>y\}}]
+\]
+is log-concave by Pr\'ekopa's theorem. At $y_0=-t$ its value is between
+$1-2\delta$ and $1-\delta/2$ by $\E|P_v-1|=o(1)$. At $-Z^{1/4}$ it tends
+to one as $Z\downarrow0$ by $\E|f-1|\le C\sqrt Z$ and the bound on $v$.
+Hence a supporting slope $-k$ of $\log S$ at $y_0$ has $k\to\infty$
+by comparison with this secant. The point is interior to the positive
+range since the active set has positive probability. For small $Z$ we
+have $k\ge2$. Integrating the exponential tangent gives
+\[
+ \E w\le \frac{\E P}{k-1},\qquad
+ \E(P-f)_+\ge c_\delta\frac{\E P}{k}.
+\]
+For the first bound integrate the upper tail of $f e^{-l}$ under $P_v$
+from $e^{y_0}$ to infinity and multiply by $\E e^l$. For the second,
+integrate its lower tail on $[e^{y_0-\delta/(8k)},e^{y_0}]$, where
+the survival is at most $(1-\delta/2)e^{\delta/8}\le1-\delta/4$.
+Thus $\E w\le C Z$. We have shown $\E|f-P|\le C Z$, and normalizing
+$P$ changes the error by at most the same amount. Finally
+$\E|P_v-1-l|\le C|v|^2$ by the exponential expansion and cube tails.
+Fixing $\delta$ absolutely gives \eqref{eq:tiltfit}.
+\end{proof}
+
+\section{Identifying the linear correction}
+
+\begin{proof}[Proof of Theorem~\ref{th:linear}]
+We first bound the mean of a set omitted from a product tilt. Let $P_v$ be as in Lemma~\ref{lem:tilt}, let $A$ be a convex subset of $Q$, and suppose $a=\Pr(X\notin A)$ and $|v|$ are sufficiently small. Set $q=\E[P_v\one_A]$, $g=P_v\one_A/q$. We claim
+\begin{equation}\label{eq:missingmean}
+ \big|\E[X P_v\one_{A^c}]\big|\le C(a+|v|^2+z(g)).
+\end{equation}
+Indeed $\|P_v-1\|_2\le C|v|$ by cube subgaussianity. Thus $1-q\le a+C|v|\sqrt a$ and $\E(g-1)^2\le C(a+|v|^2)$ by writing $P_v\one_A-1=(P_v-1)\one_A-\one_{A^c}$. In particular the pair condition with $\rho=1/2$ holds for $g$ by boundedness of the coordinates. Also $z(P_v)\le C |v|^2$ by independence and Taylor expansion on each coordinate.
+
+If $z(g)$ is bounded below by a small absolute constant, \eqref{eq:missingmean} follows directly by Cauchy against each unit cube projection since $P_v$ is bounded in $L^2$. Otherwise apply Lemma~\ref{lem:test} to both densities. The second moment matrix of $h(X)$ under cube probability is a bounded scalar matrix. By subtraction the operator norm of $\E[P_v\one_{A^c} h(X)h(X)^\top]$ is at most $C(a+|v|^2+z(g))$. Test the omitted mean of $h$ against every unit vector and use Cauchy with mass $1-q$. The first estimate of Lemma~\ref{lem:test} replaces $h$ by the identity in both densities to prove \eqref{eq:missingmean}.
+
+Take $Z>0$ sufficiently small in terms of $\rho$, since the zero case follows from Theorem~\ref{th:hellinger} and otherwise we can use $|m|\le C\sqrt Z$. Use $t,v,P,w,A_u,a_u$ of Lemma~\ref{lem:tilt} with $\delta$ fixed sufficiently small. Put $q_u=\E[P_v\one_{A_u}]$, $g_u=P_v\one_{A_u}/q_u$ and $M=\E P$. Then $M,q_u$ are bounded above and below by positive absolute constants. Moreover $|\E_{g_u}X|^2\le C(a_u+|v|^2)$ by the $L^2$ estimate just proved. Thus \eqref{eq:tiltomit} and \eqref{eq:tiltret} give
+\[
+ \int_0^1 M q_u z(g_u)\,du
+ =\int_0^1\left(\mathcal T(P\one_{A_u})+B M q_u|\E_{g_u}X|^2\right)du\le C_\rho Z .
+\]
+Integrating \eqref{eq:missingmean} and using $(P-f)_+=\int_0^1 P\one_{A_u^c}\,du$ gives $|\E[X(P-f)_+]|\le C_\rho Z$. Since $\E[Xw]=0$, we get $|m-\E[XP]|\le C_\rho Z$. But $\E[XP]=v/3+O_\rho(Z)$ in Euclidean norm by expanding $P$ in cube $L^2$ and using $|t|+|v|\le C_\rho\sqrt Z$. Hence $|v-3m|\le C_\rho Z$. Apply \eqref{eq:tiltfit} and $\E|u\cdot X|\le |u|/\sqrt3$ to conclude.
+\end{proof}
+
+\section{The extremal strip at small volume}\label{sec:diagonal}
+
+\begin{proof}[Proof of Theorems~\ref{th:strips} and \ref{th:small}]
+The example following \cite[Lemma~13.1]{LocalTV} gives the model
+strip and its conditional score to demonstrate the sharp order at
+small volume. We recall the calculation to fix the exact value.
+On the square, the difference $t=|X_i-X_j|$ has density $1-t/2$ on
+$[0,2]$. Given $t$, the midpoint is uniform on $[-1+t/2,1-t/2]$.
+The conditional mean of $2-3X_i^2-3X_j^2$ is therefore $2t-2t^2$.
+This gives the strip volume fraction $p=2r-r^2$ and
+\[
+ pZ_\Delta=\int_0^{2r}(2t-2t^2)(1-t/2)\,dt=4r^2(1-r)^2 .
+\]
+All other coordinates are free. In particular $Z_\Delta\le p$.
+
+\medskip\noindent\textit{Finding a coordinate pair.}
+If all absolute correlations are at most $9/10$, Theorem~\ref{th:hellinger}
+gives $Z\ge cJ(f)$, and Theorem~\ref{th:linear} gives $Z\ge c\TV(Y,X)$
+in the centered case. These suffice for the two lower bounds of
+Theorem~\ref{th:strips}. Otherwise, reflect one coordinate if necessary
+and take a pair $i,j$ with correlation $\gamma>9/10$. Then
+\begin{equation}\label{eq:stripsangle}
+ p/\sqrt8\le s:=\sqrt{1-\gamma^2}\le C Z .
+\end{equation}
+Both bounds follow from Lemma~\ref{lem:parallel}. This proves $Z\ge c p$,
+sufficient for the first conclusion since $J(f)\le2$ and $\TV\le1$.
+
+For the remaining inequality suppose $p$ sufficiently small and
+$Z\le 2p$, the other case being immediate. Put
+\[
+ U=(Y_i+Y_j)/2,\qquad W=(Y_i-Y_j)/2 .
+\]
+By Lemma~\ref{lem:scalar} each coordinate variance is at most $1/3$
+and $|m|^2\le C Z$. Hence both standard deviations $\sigma_i,\sigma_j$ equal $1/\sqrt3+O(p)$.
+Since $1-\gamma\le s^2$, \eqref{eq:stripsangle} implies
+\begin{equation}\label{eq:stripspair}
+ \Var W\le C p^2,\qquad |\E U|\le C\sqrt p .
+\end{equation}
+
+\medskip\noindent\textit{The average and the difference coordinates.}
+In $|u|+|w|\le1$ let $q(u,w)$ be the integral of $p f$ over the other
+coordinates with respect to their uniform probability, with coordinates
+$i$ and $j$ set to $u+w,u-w$. Put $q_*(u,w)=\one_{\{|w|\le r\}}$ there,
+and extend both functions by zero off this diamond. They are log-concave,
+take values between zero and one and have integrals $2p$ with respect
+to $du\,dw$. Indeed the square probability element becomes $du\,dw/2$,
+so $(U,W)$ has density $q/(2p)$. The model $D_{ij}^-$ gives $q_*/(2p)$.
+Moreover
+\begin{equation}\label{eq:stripsTV}
+ 2p\TV(Y,U_{D_{ij}^-})=\iint(q_*-q)_+\,du\,dw .
+\end{equation}
+This is the full distance, since on the strip its relative density
+$1/p$ dominates $f$ pointwise and elsewhere it is zero.
+
+Define the loss in the variance of the average and the gain in the
+variance of the difference, both in units of $2p$, by
+\begin{align*}
+ A&=\iint u^2(q_*-q)\,du\,dw+2p(\E U)^2,\\
+ J_0&=\iint w^2(q-q_*)\,du\,dw-2p(\E W)^2 .
+\end{align*}
+Then
+\begin{equation}\label{eq:stripsobjective}
+ p(Z-Z_\Delta)\ge 3(A-J_0),\qquad J_0\le 2p\Var W\le C p^3 .
+\end{equation}
+The first bound uses $\Var Y_i+\Var Y_j=2(\Var U+\Var W)$ and the
+variance bound on every other axis.
+
+\medskip\noindent\textit{What the loss in the average coordinate controls.}
+Write $b=1-r$, $F(u)=\int q(u,w)\,dw$ and $F_*(u)=2\min(r,1-|u|)$
+for $|u|\le1$. In the two caps $|u|>b$ the model fills the diamond.
+Write
+\[
+ D_0=\int_{b<|u|\le1}(F_*-F)\,du,\qquad
+ M_0=\int_{-b}^b F(u)\,du=4rb+D_0 .
+\]
+Thus $0\le D_0\le2r^2$, $M_0\asymp p$ and $2p-M_0\le2r^2$.
+Let $V$ have the conditional law of $U/b$ given $|U|\le b$. Its
+log-concave density relative to uniform interval probability is
+$f_0(t)=2bF(bt)/M_0$. Put $\lambda=1-3\Var V$. We claim
+\begin{equation}\label{eq:stripsloss}
+ A\ge c(D_0+p\lambda).
+\end{equation}
+Indeed the second moment loss on the caps is at least $b^2D_0$.
+The interior model has mass $M_0-D_0$ and mean square $b^2/3$.
+Hence
+\[
+ A\ge \frac{M_0 b^2}{3}\lambda+\frac{2b^2}3 D_0
+           -M_0 b^2(\E V)^2+2p(\E U)^2 .
+\]
+The model cap first moment vanishes, so $|M_0 b\E V-2p\E U|\le D_0$.
+It follows that
+\[
+ M_0 b^2(\E V)^2
+ \le\frac{(2p|\E U|+D_0)^2}{M_0}
+ \le 2p(\E U)^2+C\big[p^2(\E U)^2+|\E U|D_0+D_0^2/p\big].
+\]
+By the same first moment relation $p^2(\E U)^2\le C p^2(\E V)^2+C D_0^2$.
+Now $\lambda\ge\kappa_0(\E V)^2$ by Lemma~\ref{lem:scalar}.
+Using \eqref{eq:stripspair} and $D_0\le2r^2$ we absorb the error terms
+for small $p$, proving \eqref{eq:stripsloss}.
+
+\medskip\noindent\textit{Interpolation between the caps.}
+For $|u|\le b$ set
+\[
+ d(u)=\int_{|w|\le r}(1-q(u,w))\,dw,\qquad
+ e(u)=\int_{|w|>r}q(u,w)\,dw.
+\]
+For each $|w|<r$ the two cap intervals in the $u$ variable have length
+$r-|w|$ and lie on opposite sides of $[-b,b]$.
+Log-concavity on the line bounds $q(u,w)$ from below by the smaller
+of its values at any two such cap points, one on each side. Average
+the corresponding upper bound by the sum of the two deficiencies.
+Then
+\[
+ (r-|w|)(1-q(u,w))\le\int_{b<|v|\le1-|w|}(1-q(v,w))\,dv .
+\]
+Integrating in $w$ yields, for almost every $|u|\le b$,
+\begin{equation}\label{eq:stripdepth}
+ \int_{|w|\le r}(r-|w|)(1-q(u,w))\,dw\le D_0,\qquad d(u)^2\le8 D_0 .
+\end{equation}
+Indeed at most $d(u)/2$ of the deficiency can lie within $d(u)/4$
+of the two endpoints since the density is at most one.
+Thus \eqref{eq:stripsTV} gives
+\[
+ 2p d_\Delta\le D_0+\int_{-b}^b d(u)\,du\le C\sqrt{D_0},
+ \qquad p^2d_\Delta^2\le C A .
+\]
+By \eqref{eq:stripsobjective} this proves $p(Z-Z_\Delta)\ge c p^2d_\Delta^2$
+if $A\ge C_1 p^3$ for a sufficiently large absolute $C_1$.
+
+\medskip\noindent\textit{Bounding the gain in the difference coordinate.}
+Assume $A\le C_1p^3$. Then $\lambda\le CA/p$ by \eqref{eq:stripsloss}.
+By Lemma~\ref{lem:scalar} on the interval,
+$\sup f_0\le C$ and $\E(f_0-1)^2\le C\lambda$ in uniform probability.
+Indeed the scalar corrected deficit is at most $C\lambda$, so the
+supporting exponential has log intercept of order $O(\lambda)$,
+slope $O(\sqrt\lambda)$ and relative loss between zero and one with
+mean $O(\lambda)$. Since $M_0/(2b)=2r+D_0/(2b)$, it follows that
+\[
+ \sup_{|u|<b} F(u)\le C r,\qquad
+ \int_{-b}^b(F(u)-2r)^2\,du\le C(p^2\lambda+D_0^2)\le C' p A .
+\]
+We have $e(u)-d(u)=F(u)-2r$ and $d(u)\le C p^{3/2}$ by
+\eqref{eq:stripdepth}. Hence $B_u=e(u)+d(u)\le C r$ and
+\begin{equation}\label{eq:stripspill}
+ \int_{-b}^b B_u^2\,du\le C(p A+D_0)\le C' A .
+\end{equation}
+
+We claim that on each such fiber, up to null sets,
+\begin{equation}\label{eq:stripsecant}
+ \int_{|w|>r}(w^2-r^2)q(u,w)\,dw\le C r B_u^2 .
+\end{equation}
+If $e(u)=0$ this is immediate. Otherwise, since $4d(u)<r$ for small $p$,
+there is a point within $4d(u)$ of $r$ on its inner side where $q$ is
+at least $3/4$. For $d(u)=0$ take an inner point within $B_u$.
+Between $r$ and $r+4e(u)$ some value is at most $1/4$.
+If this value vanishes, $q$ vanishes farther out. Otherwise continue
+the logarithmic secant. In either case
+\[
+ q(u,r+t)\le C\exp(-ct/B_u)\qquad(t>0).
+\]
+Apply the same argument at the negative end and integrate against
+$2rt+t^2$. This proves \eqref{eq:stripsecant} since $B_u\le Cr$.
+
+By equality of masses, subtract $r^2$ from $w^2$ in the integral
+for $J_0$. By \eqref{eq:stripspill} and \eqref{eq:stripsecant} the
+contribution from $|w|>r$ is at most $C r A$. For $|w|\le r$ the
+weight on the missing mass is $r^2-w^2\le2r(r-|w|)$, costing at most
+$2rD_0$ per inner $u$ by \eqref{eq:stripdepth}, and at most $r^2 D_0$
+altogether on the caps. The remaining first moment correction is
+nonpositive. Thus $J_0\le C r A$. For $p$ sufficiently small,
+\eqref{eq:stripsobjective} gives $p(Z-Z_\Delta)\ge 3 A/2\ge c p^2d_\Delta^2$.
+
+This proves the density comparisons. The separation conditions follow
+from $J(f)\ge\TV(Y,X)^2$ and $Z_\Delta\le p$, as in the introduction.
+For the uniform law on a convex subset of volume fraction $p$, the distance
+to $U_Q$ is $1-p$. Thus the second bound alone applies for small $p$.
+Equality of traces then implies zero total variation distance from
+a model strip, hence equality of convex bodies. The converse follows
+from the initial calculation.
+
+\medskip\noindent\textit{Sharpness of both powers.}
+In dimension two let $0<t\le r/8$ and take in the diamond the strip
+$|w-tu|\le r_t$, choosing $r_t$ to keep the volume fraction $p$.
+Then $0\le r_t-r\le C t^2$. Indeed at width parameter $r$, translating
+the interval never increases its intersection length, and changes it
+only where $|1-|u|-r|\le t$, by at most $2t$. Increasing the width
+parameter restores the lost area at rate bounded below by a positive
+constant, using $|u|\le1/2$.
+
+The change in integrated $u^2+w^2$ is $O(t^2)$. At fixed $r$ the exceptional
+set of $u$ just described costs $O(t^2)$ even in area of symmetric
+difference. Elsewhere the full diamond fiber is unchanged or the
+translated interval replaces the old one, changing the second moment
+integral by $2rt^2u^2$. Increasing the width parameter to $r_t$ costs
+$O(t^2)$ by nesting. Both bodies are centrally symmetric, so the trace
+excess $p(Z-Z_\Delta)$ is at most $Ct^2$.
+
+For $1/4\le u\le1/2$ the center has moved by at least $t/4$, so the
+symmetric difference has area at least $ct$. The distance to the other
+diagonal strip tends uniformly to one as $p$ decreases, since their
+intersection has area $O(r^2)$. Thus $d_\Delta\ge c t/p$ and the excess
+is at most $C p^2 d_\Delta^2$. For fixed small $p$ let $t$ tend to zero,
+so $d_\Delta\to0$ by convergence in area. For the volume power take
+$t=r/8$ as $p$ tends to zero. This proves both sharpness assertions.
+\end{proof}
+
+\section{Probability of leaving the cube}\label{sec:escape}
+
+\begin{proof}[Proof of Theorem~\ref{th:escape}]
+Here $Y$ is centered, its coordinate variances equal $1/3$, and its
+density on $\R^n$ need not vanish outside $Q$. The lower bound for
+total variation follows by taking the event $Q^c$. We may take
+$\epsilon$ sufficiently small depending on $\rho$ throughout, since
+the upper bound away from zero follows from $\TV\le1$.
+
+\medskip
+\noindent\textit{Tails of one and two coordinates.}
+Let $g_i$ be the Lebesgue density of $Y_i$. For each fixed integer
+$k\ge1$,
+\[
+ \E[|Y_i|^k\one_{\{|Y_i|>1\}}]\le C_k\epsilon_i .
+\]
+Indeed the survival function at $-1$ is at least $2/3$ by the second
+moment, and at 1 it is at most $\epsilon_i$. Continue the logarithmic
+secant to the right and apply the same argument to $-Y_i$.
+The scalar law conditioned on $[-1,1]$ thus has mean $O(\epsilon_i)$
+and second moment $1/3+O(\epsilon_i)$. Lemma~\ref{lem:scalar} applied
+to this law gives $g_i\ge1/4$ on $|x|<1-C\epsilon_i$ for a sufficiently
+large absolute $C$. Indeed its relative density differs from the
+supporting exponential by a relative loss at most
+$C'\epsilon_i/(1-|x|)$, and that exponential tends uniformly to one.
+
+The $g_i$ are bounded above by an absolute constant and the joint
+Lebesgue densities $g_{ij}$ for distinct pairs by $C_\rho$. For
+completeness, the tail bounds above give tightness and uniform
+integrability of second moments in either dimension. The covariance
+of any subsequential limit is bounded below by $(1-\rho)\Id/3$.
+Choose small balls around affinely independent points of its support.
+Each ball contains points with density bounded below along the sequence,
+by its positive limiting mass. Log-concavity gives a common lower
+bound on a fixed smaller ball inside the simplices spanned by those
+points. Integrating the midpoint inequality between this ball and any
+point bounds the supremum, ruling out any sequence of unbounded maxima.
+
+If $\epsilon_i>0$ there is a point in $(1,1+16\epsilon_i)$ where
+$g_i\le1/8$. Using the logarithmic secant from $s=1-C\epsilon_i$
+with $C$ enlarged slightly, the global bound and reflection give
+\begin{equation}\label{eq:escapetail}
+ g_i(\pm(1+t))\le C\exp(-ct/\epsilon_i),\qquad t>0 .
+\end{equation}
+When a density value is zero use convexity of the support. A zero
+$\epsilon_i$ denotes a vanishing tail.
+For $x=1+t$ log-concavity and integration in the second coordinate give
+\[
+ g_i((x+s)/2)
+ \ge \tfrac12\sqrt{g_{ij}(x,y)}
+               \int_{\R}\sqrt{g_{ij}(s,v)}\,dv
+ \ge c_\rho\sqrt{g_{ij}(x,y)}
+\]
+by $g_i(s)\ge1/4$ and the bound on $g_{ij}$. For $t\ge2(1-s)$ use
+\eqref{eq:escapetail} on the left, and otherwise use boundedness.
+Treat the other sign and exchange the two coordinates. Integrating
+the geometric mean of the resulting upper bounds gives
+\[
+ \Pr(|Y_i|>1,\ |Y_j|>1)\le C_\rho\epsilon_i\epsilon_j .
+\]
+Thus for $S=\sum_i\epsilon_i$, Cauchy on the number of exceeded
+coordinates gives $S^2\le\epsilon(S+C_\rho S^2)$, whence $S\le2\epsilon$.
+
+\medskip
+\noindent\textit{The trace discarded outside the cube.}
+First assume $\|\Sigma\|_{\rm op}\le1$. We claim that for
+$D(y)=3|y|^2-n$,
+\begin{equation}\label{eq:escapecost}
+ \E[D(Y)\one_{Q^c}(Y)]\le C_\rho\epsilon,\qquad
+ |\E[Y\one_{Q^c}(Y)]|\le C_\rho\epsilon .
+\end{equation}
+For any scalar log-concave variable $W$ with a density on the line,
+\[
+ \E(3W^2-1)\le C(\E W)^2+C\E[W^2\one_{\{|W|>1\}}].
+\]
+Indeed if the outside probability exceeds $1/2$ the tail term alone
+suffices by boundedness inside. Otherwise condition on $[-1,1]$,
+apply Lemma~\ref{lem:scalar} and use Cauchy for the contribution of
+the tails to the first moment.
+
+Partition $Q^c$ according to the first exceeded coordinate $i$.
+At $Y_i=t$, $|t|>1$, retain the earlier restrictions $|Y_j|\le1$
+for $j<i$. Write $r(t)\le g_i(t)$ for the resulting unnormalized
+Lebesgue density in $t$ and $w$ for the conditional mean of the
+other coordinates, zero for a null slice. For each unit vector $u$
+on these other coordinates the unrestricted profiles
+\[
+ g_i(t)\E[\exp(\pm c u\cdot Y_{-i})\mid Y_i=t]
+\]
+are bounded above absolutely. This is the midpoint argument of
+\eqref{eq:coresection}, using $\|\Sigma\|_{\rm op}\le1$ and
+$g_i\ge1/4$ on $[-1/2,1/2]$. Jensen on the restricted slice with
+$u$ in the direction of $w$ gives $r(t)\exp(c|w|)\le C$, so
+\[
+ r(t)(|w|+|w|^2)\le C\sqrt{g_i(t)} .
+\]
+The bound is immediate when $w=0$ or there are no other coordinates.
+By \eqref{eq:escapetail} the right side integrates to $O(\epsilon_i)$
+over $|t|>1$.
+
+Apply the preceding scalar inequality to all coordinates of the
+conditional transverse law, which is log-concave. The sum of the
+tail second moments, weighted by $r(t)$, integrated and summed over
+$i$, costs at most $C S$ by disjointness of the partition. The fixed
+coordinate itself costs $O(\epsilon_i)$ in absolute first and second
+moments. The estimate on $w$ controls the remaining terms. This proves
+\eqref{eq:escapecost}.
+
+\medskip
+\noindent\textit{Conditioning and removing the norm restriction.}
+Write $Y^0$ for $Y$ conditioned to lie in $Q$, with covariance
+$\Sigma^0$. Since $\E D(Y)=0$ and $\E Y=0$, \eqref{eq:escapecost}
+implies
+\begin{equation}\label{eq:escapeinside}
+ |\E Y^0|\le C_\rho\epsilon,\qquad
+ n-3\E|Y^0|^2+B|\E Y^0|^2\le C_\rho\epsilon .
+\end{equation}
+Also $\|\Sigma^0-\Sigma\|_{\rm F}\le C_\rho\sqrt\epsilon$.
+For each symmetric matrix $A$ with $\|A\|_{\rm F}=1$, the bound
+$\Var(Y^\top A Y)\le C$ follows from the Poincar\'e inequality
+\cite[Theorem~6.1]{SZ} after whitening, since
+$\E|2 A Y|^2=4\tr(A^2\Sigma)\le4$. One may use smooth cutoffs and
+pass to the limit by finite fourth moments. Cauchy against the centered
+outside indicator bounds the change of the expectation, and
+\eqref{eq:escapeinside} handles recentering.
+In particular all absolute pair correlations of $Y^0$ are at most
+$(1+\rho)/2$ for small $\epsilon$. Applying \eqref{eq:off} and
+Lemma~\ref{lem:scalar} to $Y^0$ gives
+$\|3\Sigma^0-\Id\|_{\rm F}^2\le C_\rho\epsilon$, since the diagonal
+deficits are nonnegative and sum to at most $C_\rho\epsilon$.
+This gives the required covariance estimate under the norm restriction.
+
+If $\|\Sigma\|_{\rm op}>2/3$, take the first leading principal
+submatrix in order of increasing size whose norm exceeds $2/3$.
+Its norm is at most one. Indeed in a Gram representation each new
+coordinate adds a rank-one term of norm $1/3$ to the sum of outer
+products with the same nonzero eigenvalues. The marginal on this
+subset still satisfies the pair condition, and its probability of
+escape cannot increase. The covariance estimate just proved bounds
+the norm of this submatrix by $1/3+C_\rho\sqrt\epsilon$, a contradiction
+for small $\epsilon$. This removes the restriction. By
+Theorem~\ref{th:linear} and \eqref{eq:escapeinside},
+$\TV(Y^0,X)\le C_\rho\epsilon$. Since $\TV(Y,Y^0)=\epsilon$,
+the claimed total variation comparison follows.
+
+\medskip
+\noindent\textit{Entropy.}
+For $\epsilon_i>0$ use nonnegativity of relative entropy against the
+density proportional to $\exp(-(|x|-1)_+/\epsilon_i)$. This gives
+\[
+ \mathsf h(Y_i)\le \log(2+2\epsilon_i)+\E(|Y_i|-1)_+/\epsilon_i
+         \le\log 2+C\epsilon_i
+\]
+since \eqref{eq:escapetail} bounds the numerator by $C\epsilon_i^2$.
+For $\epsilon_i=0$ use the uniform interval bound. Subadditivity
+gives $\mathsf h(Y)\le n\log 2+C\epsilon$. The covariance estimate and
+$\tr(3\Sigma-\Id)=0$ imply $-\log\det(3\Sigma)\le C_\rho\epsilon$
+by Taylor expansion. Thus $G(Y)\le C_\rho\epsilon$. For even $Y$
+the lower bound follows from \cite[Theorem~1.1]{LocalTV}, since
+$d(Y)\le\TV(Y,X)\le C_\rho\epsilon$.
+\end{proof}
+
+\section{Matching the covariance of a reference parallelepiped}\label{sec:matched}
+
+Recall the distances $d(Y)$ and $d_c(Y)$ from \eqref{eq:distances}. Sending $Y$ to covariance
+$\Id/3$ by a linear map turns these references into the orthogonal
+images of $Q_n$. Hence by Theorem~\ref{th:escape} for log-concave $Y$,
+$d_c(Y)$ is comparable with absolute constants to the least probability
+of escape from such a reference.
+
+\begin{theorem}\label{th:matched}
+For any centered full-dimensional log-concave law $Y$ on $\R^n$,
+writing $d=d(Y)$, we have
+\[
+ d\le d_c(Y)\le C\min\{1,\sqrt n\,d\min(n,\log(e/d))\},
+\]
+with value zero at $d=0$. In particular if
+$d=o(1/(\sqrt n\log n))$ as $n\to\infty$, the least probability of
+escape tends to zero.
+\end{theorem}
+
+\begin{proof}
+We show that for $\eta=\TV(Y,U_{Q_n})$ sufficiently small, with
+the continuous value zero on the right at $\eta=0$,
+\begin{equation}\label{eq:matchedcov}
+ \|3\Cov Y-\Id\|_{\rm F}\le C\eta\min(n,\log(e/\eta)).
+\end{equation}
+We first estimate the raw second moment of the first $n$ coordinates
+of a uniform convex body $K$ in $\R^N$, $N\ge n$, now with
+$\eta=\TV(U_K,U_{Q_N})$. Put $\nu=2^{-N}\mathrm{vol}_N$. Thus
+$\nu(K)=1+O(\eta)$ and $\nu(K\triangle Q_N)\lesssim\eta$ by the
+overlap formula. Take a symmetric matrix $A$ of unit Frobenius norm
+supported in the first $n$ rows and columns. Put
+$F(x)=3x^\top A x-\tr A$.
+
+\medskip
+\noindent\textit{The exterior integral.}
+We prove $\int_{K\setminus Q_N}|F|\,d\nu\le C\eta$ by the boxes of
+\cite[\S7]{LocalTV}, giving the details since $K$ can lack symmetry.
+For each axis $i$ let $g_i(t)$ be the $K$ slice volume divided by
+$2^{N-1}$ and $q_i(t)$ the analogous quantity inside the remaining
+unit intervals. Let $l_i$ be the interval probability of
+$\{q_i<3/4\}$ in $[-1,1]$, $b_i=\nu(K\cap\{|x_i|>1\})$, and
+$\alpha_i=l_i+b_i$. With $l=\sum_i l_i$, the count of the
+low-retention events under cube probability has second moment at most
+$l+l^2$ by independence. Its integral over the missing part is at least
+$l/4$, so $l/4\le\sqrt{\eta(l+l^2)}$ and $l\lesssim\eta$.
+
+The one- and two-coordinate densities of $U_K$ are bounded absolutely
+since they are within $\eta$ of uniform on the corresponding interval
+or square, by fixed-dimensional log-concave compactness. Thus the
+same holds for $g_i$ and its pair analogue $g_{ij}$. When $b_i>0$,
+choose $s\in(1-3\alpha_i,1)$ with $q_i(s)\ge3/4$, and a point in
+$(1,1+16b_i)$ with $g_i\le1/4$, since $\int_1^\infty g_i\le2b_i$.
+Continuing the logarithmic secant, using boundedness before that
+point and arguing at the other end as well, gives
+$g_i(\pm(1+t))\le C e^{-ct/\alpha_i}$ for $t>0$.
+As in the proof of Theorem~\ref{th:escape},
+\[
+ g_i((1+t+s)/2)\ge\tfrac12\sqrt{g_{ij}(1+t,y)}
+       \int_{-1}^1\sqrt{g_{ij}(s,w)}\,\frac{dw}{2}
+       \ge c\sqrt{g_{ij}(1+t,y)}
+\]
+by boundedness and $q_i(s)\ge3/4$. For $t\ge6\alpha_i$ use the
+exponential estimate on the left. Apply both signs, exchange indices,
+and integrate the geometric mean of the bounds. The double excess
+has $\nu$-measure at most $C\alpha_i\alpha_j$, including zero tails.
+Thus with $b=\sum_i b_i$, Cauchy on the count of exceeded coordinates
+in $K$ gives $b^2\le C\eta[b+C(l+b)^2]$. Absorption yields
+$\sum_i\alpha_i\le C\eta$.
+
+For integers $k\ge0$ set $P_k=\prod_i[-1-k\alpha_i,1+k\alpha_i]$.
+Split $K\cap(P_{k+1}\setminus P_k)$ by the first coordinate $i$
+exceeding the inner box. At fixed $x_i=t$ in the corresponding
+intervals of total length $2\alpha_i$, the other coordinates lie in
+a box with half-lengths $s_j=1+k\alpha_j$ for $j<i$ and
+$s_j=1+(k+1)\alpha_j$ for $j>i$. Write $V=\prod_{j\ne i}s_j$
+and $q$ for the fraction of that box in the slice. Then
+$V\le e^{C(k+1)\eta}$ and $Vq\le g_i(t)\le C e^{-ck}$.
+Under uniform probability on the transverse box, $F$ has $L^2$ norm at
+most $C(1+k)^2$. Indeed the centered quadratic part has norm bounded
+by $C$ times the Frobenius norm of the rescaled submatrix by independence
+and the fourth moments. The linear part costs $C|t|(1+k)$ by the row
+norm. The constant is
+$(3t^2-1)A_{ii}+\sum_{j\ne i}(s_j^2-1)A_{jj}$, bounded by $C(1+k)^2$
+since the $\alpha_j$ have bounded sum. The absolute slice integral
+in transverse volume units is thus at most
+\[
+ C(1+k)^2 V\sqrt q\le C'(1+k)^2
+          \exp\big(C(k+1)\eta/2-ck/2\big).
+\]
+This is summable for small $\eta$. Integrating in $t$ and summing the
+widths proves the asserted exterior bound.
+
+\medskip
+\noindent\textit{The omitted part and passage to densities.}
+Under cube probability $\|F\|_\infty\le4n$ and
+$\|F\|_{L^s}\le C s$ for $s\ge2$. For the latter, the centered diagonal
+sum costs $C\sqrt s$ by independence and the bounded summands with
+squared coefficients summing to at most one. For the off-diagonal
+sum keep rows in a random fair subset and columns outside it. The sum
+is four times the expectation of this restriction. Given the columns,
+the linear form in the rows costs $C\sqrt s$ times the Euclidean norm
+of its coefficients. The $L^s$ norm of that norm is at most the square
+root of the sum of the squared $L^s$ norms of the coefficients by the
+triangle inequality in $L^{s/2}$. This costs another $C\sqrt s$ by the
+linear form bound. Taking $s=\max(2,\log(1/\eta))$ in H\"older's
+inequality or using the maximum gives
+\[
+ \int_{Q_N\setminus K}|F|\,d\nu\le C\eta\min(n,\log(e/\eta)).
+\]
+Since $F$ has mean zero on $Q_N$, combining the two integrals and
+taking the supremum in $A$ proves the raw moment estimate.
+
+Write the density of $Y$ as proportional to $e^{-W}$ with convex lower
+semicontinuous $W$ of minimum zero. Use the cube lift of \cite{FMS}
+with $k$ additional coordinates, taking vertical sections
+$a_k(x)Q_k$ over $W(x)\le k$, where $a_k=(1-W/k)_+$.
+With $M_k=\int a_k^k$ use the reference $Q_n\times r_k Q_k$,
+$r_k^k=M_k/2^n$. The volumes agree and the vertical sections on
+the common base are nested at each point. Thus the total variation distance
+equals that of the horizontal density $a_k^k/M_k$ from $U_{Q_n}$, as in \cite[Lemma~10.1]{LocalTV}.
+Rescale only the vertical coordinates by $1/r_k$ and apply the raw
+moment estimate. The horizontal laws converge in total variation and second moment
+by domination by $e^{-W}$ before normalization. This proves
+\eqref{eq:matchedcov} since $Y$ is centered.
+
+Finally send an arbitrary approximating parallelepiped to $Q_n$
+by a linear map, writing $M$ for three times the transformed covariance.
+Then $M^{1/2}Q_n$ has the required covariance. By
+\cite[Lemma~9.2]{LocalTV} and $|\sqrt x-1|\le|x-1|$ for $x\ge0$,
+\[
+ \TV(U_{Q_n},U_{M^{1/2}Q_n})
+ \le C\sum_i|(M^{1/2}-\Id)_{i:}|_2
+ \le C\sqrt n\,\|M-\Id\|_{\rm F}.
+\]
+Use the triangle inequality and \eqref{eq:matchedcov}, then take
+infima. For distances bounded below enlarge $C$ using $d_c\le1$.
+The limiting assertion follows by monotonicity of $s\log(e/s)$
+on $(0,1]$.
+\end{proof}
+
+\section{Covariance matching and the entropy gap}\label{sec:gap}
+
+\begin{theorem}\label{th:gap}
+For every centered full-dimensional log-concave $Y$ on $\R^n$ with
+$\eta=\TV(Y,U_{Q_n})$ sufficiently small,
+\begin{equation}\label{eq:signedgap}
+ \|3\Cov Y-\Id\|_{\rm F}\le C_1 G(Y)+C_2\eta
+\end{equation}
+with positive absolute constants. Consequently, under the hypotheses
+of Theorem~\ref{th:escape} for small $\epsilon$, one has
+$\|3\Sigma-\Id\|_{\rm F}\le C_\rho\epsilon$ without any symmetry
+assumption. For every even full-dimensional log-concave $Y$ with
+$d(Y)$ sufficiently small,
+\begin{equation}\label{eq:gapmatch}
+ d_c(Y)\le C\min\{1,\sqrt n\,G(Y)\}.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+For a convex subset of $Q_n$ let $M$ be the indicator of its
+complement in the cube, $a=\E M$, $T=\E[D M]$, $D=3|X|^2-n$.
+We first show, with absolute constants,
+\begin{equation}\label{eq:sectionmean}
+ R:=T+C_0 a\ge a,\qquad |\E[X M]|^2\le C a R .
+\end{equation}
+For positive retained fraction $p=1-a$ write $m$ for the centroid of
+the subset. By Lemma~\ref{lem:scalar} the sum of negative parts of
+$\E[(3X_i^2-1)M]$ is at most $C p|m|^2\lesssim a$. Indeed
+$p|m|^2\le a/3$ by Cauchy against the centered indicator in the
+direction of $m$, using its variance $ap$. This proves $R\ge a$
+with $C_0$ sufficiently large. When $a$ is bounded below or $R$ is
+bounded below, the second estimate follows by Cauchy as well.
+
+Otherwise the retained law is close to uniform, so its absolute pair
+correlations are below $1/2$ by boundedness of individual coordinates,
+and $z=T/p+B|m|^2\lesssim R$ is small. Use the test $h$ of
+Lemma~\ref{lem:test}. By subtracting $p$ times the retained second
+moment matrix from the uniform one, that lemma gives
+\[
+ \|\E[M h(X)h(X)^\top]\|_{\rm op}\lesssim a+z\lesssim R.
+\]
+Thus $|\E[M h(X)]|^2\lesssim aR$. Also
+$|\E[M(X_i-h(X_i))]|\lesssim z_i$ by the marginal expansion in the
+proof of that lemma and the zero uniform mean. Each such error is
+also $O(a)$ by boundedness. Multiplying the two estimates and summing
+bounds the squared vector error by $C a z$. This proves
+\eqref{eq:sectionmean}, including null and full subsets by direct
+inspection.
+
+\medskip
+\noindent\textit{A random partition.}
+Set $H=\E[(3XX^\top-\Id)M]$ and $b=\|H\|_{\rm F}$. The preceding
+negative-part estimate gives $\sum_i |H_{ii}|\lesssim R$.
+Split the indices into $J$ and its complement $L$. Put
+$r=\E[M\mid X_J]$ and $w=\E[X_L M\mid X_J]$.
+On each remaining section use \eqref{eq:sectionmean} and then average
+to obtain
+\[
+ \E[|w|^2/r]\le C\left(\sum_{i\in L}H_{ii}+C_0a\right),
+\]
+with zero quotient on null missing sections. For any matrix $A$ from
+the $J$ coordinates to the $L$ coordinates with unit Frobenius norm,
+\[
+ |\E[M X_L^\top A X_J]|^2
+ \le \E[r|A X_J|^2]\,\E[|w|^2/r]
+ \lesssim (a+b)R ,
+\]
+since the first factor is $\tr(A^\top A(a\Id+H_{JJ}))/3$.
+Taking the supremum bounds $\|H_{LJ}\|_{\rm F}^2$ by $C(a+b)R$,
+also immediate for empty blocks. Now choose $J$ by independent fair
+coins. Each ordered off-diagonal entry occurs with probability $1/4$,
+so $b^2\lesssim R^2+(a+b)R$. Since $a\le R$ we obtain
+\begin{equation}\label{eq:missingmatrix}
+ \|\E[(3XX^\top-\Id)M]\|_{\rm F}\le C(T+C_0 a).
+\end{equation}
+
+\medskip
+\noindent\textit{The signed comparison.}
+Let $K$ now be an arbitrary convex body near the cube in $\R^N$,
+$\nu=2^{-N}\mathrm{vol}_N$, $q=\nu(K)$ and
+$\eta=\TV(U_K,U_{Q_N})$. Thus $q=1+O(\eta)$.
+Use $a,T$ for the missing fraction and trace of $K\cap Q_N$.
+By the exterior estimate in the proof of Theorem~\ref{th:matched},
+the integral of $3xx^\top-\Id$ over $K\setminus Q_N$ in $\nu$
+has Frobenius norm $O(\eta)$, by duality. We also need the signed
+estimate
+\[
+ \int_{K\setminus Q_N}(3|x|^2-N)\,d\nu\le C\eta .
+\]
+Use the same shells, with transverse box volume factor $V$ and retained
+fraction $\xi$ at the fixed coordinate. In rescaled transverse cube
+probability the integral of the transverse score over this portion
+is at most $C\xi\log(e/\xi)$, interpreted as zero for $\xi=0$.
+Indeed Lemma~\ref{lem:scalar} bounds it by $C$ times $\xi$ times
+the squared centroid norm, and a unit cube projection on a set of
+mass $\xi$ has conditional mean at most $C\sqrt{\log(e/\xi)}$
+in absolute value by subgaussianity. Reversing the scaling and adding
+the fixed coordinate cost at most $C(1+k)^2\xi$ on shell $k$, since
+$\sum_j(s_j^2-1)\le C(1+k)^2$ in the notation there. Thus the slice
+integral in transverse volume units is at most
+$C(1+k)^2 V\sqrt\xi$, giving the same summable bound.
+
+The log determinant inequality and the bound of covariance by the
+raw second moment matrix now give
+\[
+ qG(U_K)\ge2q\log q-\int_K(3|x|^2-N)\,d\nu\ge T-C\eta .
+\]
+Subtract the omitted matrix in \eqref{eq:missingmatrix} from the
+exterior matrix and divide by $q$. Since $a\le\eta$, this proves
+\eqref{eq:signedgap} for the raw second moment in place of covariance.
+In particular the same bound holds for the first $n$ coordinates on
+the left with the full gap on the right.
+
+Pass to densities by the vertically rescaled cube lift in the proof
+of Theorem~\ref{th:matched}. Its gap converges to $G(Y)$ as in
+\cite[\S10]{LocalTV}. Indeed using the notation there for the lift
+in the proof of Theorem~\ref{th:matched}, the vertical conditional covariance
+before rescaling is $a_k^2\Id/3$ and the vertical conditional mean
+is zero. Writing $X_k$ for the horizontal projection, the lifted gap is
+\[
+ 2\log M_k-n\log12-\log\det\Cov X_k-k\log\E_k a_k^2 .
+\]
+The contribution $-k\log\E_k a_k^2$ tends to
+$2\E W(Y)$ by expanding $(1-W/k)^2$ under the horizontal law of
+the lift, with expectation $\E_k$. The first two potential moments
+converge by exponential domination. This computation needs no
+horizontal symmetry. The gap is invariant under the vertical
+rescaling. The horizontal second moments converge to the covariance
+of the centered $Y$, proving \eqref{eq:signedgap}.
+
+In Theorem~\ref{th:escape} we already proved $\eta\le C_\rho\epsilon$
+and the upper bound $G(Y)\le C_\rho\epsilon$ without symmetry, so
+\eqref{eq:signedgap} gives the asserted improvement.
+Finally, for even $Y$ with small positive $d(Y)$ send a reference
+within $2d(Y)$ to $Q_n$ by a linear map. By
+\cite[Theorem~1.1]{LocalTV}, $d(Y)\lesssim G(Y)$. Thus
+\eqref{eq:signedgap} bounds the transformed covariance deviation
+by $C G(Y)$. The square root and row estimate at the end of
+Theorem~\ref{th:matched} give \eqref{eq:gapmatch}. At zero distance
+the law is uniform on a centered parallelepiped by the compactness
+argument in \cite[\S8]{LocalTV}.
+\end{proof}
+
+\section{Small entropy gap and large escape in every frame}\label{sec:rotation}
+
+\begin{theorem}\label{th:rotation}
+For every sequence $0<a_n<1$ tending to zero there are uniform laws
+$Y_n$ on origin-symmetric convex bodies in $\R^n$, with covariance
+$\Id/3$, for which $d(Y_n)\sim a_n$,
+\[
+ G(Y_n)\asymp a_n\min(n,\log(1/a_n))\to0,
+ \qquad G(Y_n)\sim\tfrac45 a_n\log(1/a_n)
+ \quad\text{if }\log(1/a_n)=o(n),
+\]
+and
+\[
+ d_c(Y_n)\ge c\min\{1,\sqrt n\,a_n\min(n,\log(e/a_n))\}
+\]
+for all sufficiently large $n$. The same lower bound, with another absolute
+constant, holds for the least escape probability over the
+rotations of $Q_n$. If $\sqrt n\,a_n\log(e/a_n)\to\infty$, then
+\[
+ \inf_{O\in O(n)}\Pr(Y_n\notin O Q_n)\longrightarrow1 .
+\]
+\end{theorem}
+
+Together with Theorems~\ref{th:matched} and \ref{th:gap} this gives the transition scales
+$1/(\sqrt n\log n)$ for the unrestricted distance and $1/\sqrt n$ for
+the gap among even laws with $d$ sufficiently small. In particular a small
+entropy gap can coexist with escape tending to one even after optimizing
+the frame.
+
+The examples are linear images of cubes without two opposite caps. Such caps already appear in the discussion after \cite[Theorem~1.2]{LocalTV}, as an example of a change of shape that costs little volume.
+
+\begin{proof}
+Put $u=(1,\ldots,1)/\sqrt n$, $S=u\cdot X$, $a=a_n$ and choose $t=t_n$
+so $\Pr(|S|>t)=a$. Let
+\[
+ K=Q_n\cap\{|u\cdot x|\le t\},\qquad M=3\Cov U_K .
+\]
+By permutation symmetry $M$ has eigenvalue $1-\lambda$ on $u$ and a common
+eigenvalue on its orthogonal complement. We have
+\[
+ t^2\ge c\min(\log(1/a),n),\qquad
+ \lambda=\frac{\E[(3S^2-1)\one_{\{|S|>t\}}]}{1-a}
+        \ge c' a\min(\log(1/a),n).
+\]
+Indeed for $1\le s\le\sqrt n$ independence gives
+$\E e^{sS}\ge(1+s^2/(6n))^n\ge e^{c_1 s^2}$ and
+$\E e^{2sS}\le e^{2s^2}$. By Cauchy--Schwarz on the event
+$e^{sS}>\frac12\E e^{sS}$, for large $s$ we have
+$\Pr(S>c_1s/2)\ge e^{-3s^2}$. Use $s^2=\min(n,\log(1/a)/4)$.
+In particular $t\to\infty$, while $\lambda\to0$ by the bounded fourth
+moment of $S$.
+
+\medskip\noindent\textit{The size of the entropy gap.}
+Put $L=\log(1/a)$ and $T=(1-a)(n-\tr M)$. We claim
+\[
+ G(Y_n)\asymp a\min(n,L),\qquad
+ G(Y_n)\sim\tfrac45 aL\quad\text{if }L=o(n),
+ \qquad Y_n\sim U_{M^{-1/2}K}.
+\]
+Indeed \eqref{eq:matchedcov} gives $\|M-\Id\|_{\rm F}\le C a\min(n,L)$.
+The lower bound follows from \eqref{eq:signedgap} on $U_K$ since
+$\lambda\ge c a\min(n,L)$ and $L\to\infty$. By Taylor expansion
+\[
+ G(Y_n)=2\log(1-a)-\log\det M
+       =T/(1-a)+o(a\min(n,L)).
+\]
+We have $0\le T\le 2na$ by even unimodal marginals and the cube bound
+on $3|x|^2-n$. Thus, if the upper bound failed with unbounded ratio
+along a subsequence, we would have $L=o(n)$ there. It suffices to prove
+the asserted equivalent in this regime.
+
+Now $t\to\infty$ and $t^2\le (2/3)\log(2/a)=o(n)$ by
+$\E e^{sS}\le e^{s^2/6}$. For $H=S$ or $H=S-X_1/\sqrt n$, write
+$P_H(x)=\Pr(H>x)$, with density $f_H=-P_H'$. For every
+$x\to\infty$, $x=o(\sqrt n)$ we have
+\[
+ -\log P_H(x)\sim\tfrac32 x^2,\qquad
+ f_H(x)/P_H(x)\sim 3x,\qquad -f_H'(x)/f_H(x)\sim 3x .
+\]
+For the first estimate the upper tail bound follows as for $S$.
+For the lower bound tilt by $s=3(1+\delta)x$ with fixed $\delta>0$.
+The log moment generating function is
+$(n-j)\log(\sinh(s/\sqrt n)/(s/\sqrt n))$ with $j=0$ or 1.
+Its value and first two derivatives are asymptotic to
+$s^2/6,s/3,1/3$ respectively. Chebyshev gives tilted probability
+tending to one on $(x,(1+2\delta)x)$. Undo the tilt there and let
+$\delta\downarrow0$. For the second estimate bound the derivative
+of the convex function $-\log P_H$ by secants to $(1\pm\delta)x$
+and again let $\delta$ decrease to zero. Thus
+$-\log f_H(x)\sim 3x^2/2$. The same secant argument for this convex
+function proves the last estimate. These densities are continuously
+differentiable for large $n$ by convolution of intervals.
+
+In particular $t^2\sim 2L/3$. Take $H=S-X_1/\sqrt n$. On
+$|x-t|\le 1/\sqrt n$ we have $P_H(x)\sim a/2$ uniformly, since the
+logarithm varies by $O(t/\sqrt n)=o(1)$ and the average of
+$P_H(t-X_1/\sqrt n)$ is $a/2$. Therefore
+$P_H''(x)\sim (9/2)at^2$ uniformly there. At $X_1=y$ the deleted
+fraction is $R(y)=P_H(t-y/\sqrt n)+P_H(t+y/\sqrt n)$. It follows that
+\[
+ T=n\E[(3X_1^2-1)(R(X_1)-R(0))]
+   =\tfrac92 at^2\big(\E[(3X_1^2-1)X_1^2]+o(1)\big)
+   \sim\tfrac45 a L ,
+\]
+because the expectation is $4/15$. This proves the claim.
+In this regime also $\lambda\sim 2aL$, since for each fixed $\delta>0$
+the second moment on $|S|>(1+\delta)t$ is $o(a t^2)$ by integrating
+the subgaussian tail bound.
+
+Thus in all regimes $G(Y_n)\to0$ and $n-\tr M=o(1)$. Each diagonal
+entry of $M$ is at most one by evenness and unimodality, so
+$\sum_i|M_{ii}-1|=o(1)$. The transverse eigenvalue is $1+o(1/n)$
+and $\det M\to1$.
+Also $d(Y_n)=d(U_K)\le a$. Conversely any centered parallelepiped at
+distance at most $a$ from $U_K$ is within $2a$ of $U_Q$. By
+\cite[Lemma~9.2]{LocalTV} write it as $(\Id+B)Q$ after signing and
+permuting columns, with $\sum_i|B_{i:}|_2\le Ca$. Here and below the
+subscript $i:$ denotes a row. Thus $|u^\top B X|\le C a$ pointwise
+since $|X|\le\sqrt n$. Its uniform law puts mass at least
+$\Pr(|S|>t+C a)=a-o(a)$ outside $K$ by the even unimodal density bound
+$1/(2t)$ beyond $t$. This proves $d(Y_n)\sim a$.
+
+For every orthogonal $O$, put $A=M^{1/2}O$. For any signed permutation $P$,
+\begin{equation}\label{eq:rotationrows}
+ \frac1{\sqrt n}\sum_i|(A-P)_{i:}|_2
+ \ge |(A-P)^\top u|\ge1-\sqrt{1-\lambda}\ge\lambda/2.
+\end{equation}
+Applying $M^{1/2}$ to both laws, comparing through $U_Q$ and using
+\cite[Lemma~9.2]{LocalTV} gives
+$\TV(Y_n,U_{OQ})\ge c\min(1,\sqrt n\,\lambda)-a$.
+This proves the lower estimate for $d_c$ since all covariance-matched
+references have this form. Apply Theorem~\ref{th:escape} in each frame
+for the lower estimate on escape.
+
+\medskip\noindent\textit{Vanishing overlap.}
+Suppose now $\sqrt n\,a\log(e/a)\to\infty$. Then $\log(1/a)<n$
+eventually and the row sum in \eqref{eq:rotationrows} diverges uniformly.
+We prove $\Pr(AX\in Q)\to0$ for every sequence of orientations.
+Otherwise pass to a subsequence where these probabilities are bounded
+below.
+
+For every fixed $\delta>0$, only a bounded number of rows can stay
+at distance at least $\delta$ from every signed coordinate vector.
+Indeed for any such row $v$ the expectation of $(|v\cdot X|-1)_+$ is
+bounded below in terms of $\delta$ along the subsequence. Otherwise
+pass to a weak limit of the projections with this expectation tending
+to zero. The limiting law is supported on $[-1,1]$ and has variance
+$1/3$ since $|v|\to1$ and the tails are uniformly subgaussian. It must be
+uniform by even unimodality. But the fourth moment formula
+$\E(v\cdot X)^4=|v|^4/3-(2/15)\sum_j v_j^4$ then forces the largest
+squared entry to tend to one, a contradiction. If there are $N$ such
+rows, the sum of their excesses has mean at least $c_\delta N$ and
+variance at most $CN$. Indeed its Lipschitz constant is at most
+$\sqrt N\|A\|_{\rm op}$ and the interval Poincar\'e inequality
+tensorizes on $Q$. Thus the probability of zero sum precludes $N\to\infty$.
+
+Fix $0<\eta<1/10$. Rows within $\eta/10$ of signed axes choose distinct
+axes since $AA^\top=M\to\Id$ in operator norm. Sign and permute columns
+to write these rows as $(1+a_i)e_i+v_i$ with $v_i\perp e_i$,
+$b_i=|v_i|\le\eta/10$. Then
+$|a_i|\le C|M_{ii}-1|+b_i^2$.
+Since $\sum_i|M_{ii}-1|=o(1)$ and the other rows have bounded number,
+\eqref{eq:rotationrows} implies that on the index set $I$ of these rows
+with $|a_i|\le\eta b_i$ and $b_i>0$, $R_0=\sum_{i\in I}b_i\to\infty$.
+Indeed the discarded rows near axes with $|a_i|>\eta b_i$ have total
+$b_i$ at most $C\eta^{-1}\sum_i|M_{ii}-1|$.
+
+Select each index of $I$ independently with fixed probability $\theta$
+and denote the resulting set by $J$. Reveal the variables outside $J$ and put
+\[
+ g_i=\sum_{j\notin J}(v_i)_j X_j,\qquad
+ h_i=\sum_{j\in J}(v_i)_j X_j \qquad(i\in J).
+\]
+Except with probability $C(\theta+\eta)+o(1)$ the selected rows with
+$|g_i|\ge4\eta b_i$ have total weight at least $\theta R_0/2$, using
+weights $b_i$. Indeed the selected weight has mean $\theta R_0$ and
+variance at most $\theta R_0$, so is at least $3\theta R_0/4$ with
+probability tending to one. Given $i\in J$, the expected squared
+length of $v_i$ on $J$ is at most $\theta b_i^2$ by its zero $i$ entry.
+Thus selected rows with length off $J$ below $b_i/2$ cost at most
+$C\theta^2 R_0$ in expected weight. For the rest, given $J$ the density
+of $g_i$ is at most $C/b_i$ by the scalar log-concave density bound
+after scaling to variance one. Their expected weight failing the
+test is at most $C\eta\theta R_0$. Use Markov's inequality.
+
+Conditionally on the revelation, each passing row gives an independent
+candidate crossing when $\operatorname{sgn}(g_i)X_i>1-\eta b_i$.
+On the stated high-weight event the count has mean at least
+$\eta\theta R_0/4$ and variance at most its mean. Thus at least
+$\eta\theta R_0/8$ candidates occur with conditional probability tending
+to one. Each forces a crossing unless $|h_i|>\eta b_i$. The expected
+number blocked by this event is at most $C\theta^2 R_0/\eta$.
+Indeed given $J$ and the revealed data, $h_i$ is independent of $X_i$.
+Multiply the candidate probability $\eta b_i/2$ by the second moment
+bound for $h_i$ divided by $\eta^2 b_i^2$, then average over $J$ using
+the squared length estimate above. By Markov's inequality,
+\[
+ \limsup\Pr(AX\in Q)\le C(\theta+\eta+\theta/\eta^2).
+\]
+Here $C$ is absolute. Take $\theta=\eta^4$ and then let $\eta$ decrease
+to zero for a contradiction. Finally
+\[
+ \Pr(Y_n\in OQ)=\frac{|K\cap AQ|}{|K|}
+       \le\frac{(\det M)^{1/2}}{1-a}\Pr(AX\in Q).
+\]
+This proves the uniform escape assertion.
+\end{proof}
+
+\section{The optimal overlap at the transition scale}\label{sec:transition}
+
+\begin{proposition}\label{prop:transition}
+Let $X$ be uniform on $Q_n$ and $u=(1,\ldots,1)/\sqrt n$. For $a_n\to0$ in $(0,1)$ choose $t_n>0$ such that $\Pr(|u\cdot X|>t_n)=a_n$. Set $K=Q_n\cap\{|u\cdot x|\le t_n\}$, $M=3\Cov U_K$ and take $Y_n$ uniform on $M^{-1/2}K$, as in the proof of Theorem~\ref{th:rotation}. Suppose
+$\sqrt n\,a_n\log(1/a_n)\to b\in(0,\infty)$.
+If $G_0$ is a centered normal variable of variance $1/3$, then
+\[
+ \lim_{n\to\infty}\sup_{O\in O(n)}\Pr(Y_n\in OQ_n)
+ =\lim_{n\to\infty}(1-d_c(Y_n))=\E\exp(-b|G_0|/2).
+\]
+The choice $O=\Id$ attains this limit. Indeed for each $n$ the overlap formula gives
+\[
+ 1-d_c(Y_n)=\min\{1,e^{G(Y_n)/2}\}
+                 \sup_{O\in O(n)}\Pr(Y_n\in OQ_n),
+\]
+since the ratio of the support volume to $|Q_n|$ is $e^{G(Y_n)/2}$.
+\end{proposition}
+
+\begin{proof}
+Keep $a,t,u,S,M,\lambda$ from the proof of Theorem~\ref{th:rotation}.
+Since $\log(1/a)\sim(\log n)/2$ by hypothesis, the moderate deviation
+calculation there gives $\sqrt n\,\lambda\to 2b$.
+
+\medskip\noindent\textit{Counting small crossings.}
+Write row $i$ of a matrix $A$ as $(1+c_i)e_i+v_i$, with
+$v_i\perp e_i$ and $r_i=|v_i|$. On any set $I$ of indices with
+$\sum_{i\in I}r_i=O(1)$, $\max_{i\in I} r_i=o(1)$ and
+$\sum_{i\in I}|c_i|=o(1)$, we claim
+\begin{equation}\label{eq:transitionzero}
+ \Pr\{|(AX)_i|\le1\text{ for all }i\in I\}
+ =\E\exp\left(-\tfrac12\sum_{i\in I}|v_i\cdot X|\right)+o(1).
+\end{equation}
+Let $N$ count the violations and put $L_i=|v_i\cdot X|/2$,
+$L=\sum_{i\in I}L_i$. We show
+$\E[N(N-1)\cdots(N-k+1)]=\E L^k+o(1)$ for each fixed positive integer $k$.
+Take $k$ distinct indices with set $J$ and condition on the variables off $J$.
+Put $g_i=\sum_{j\notin J}(v_i)_j X_j$ and
+$\delta_i=|c_i|+\sum_{j\in J}|(v_i)_j|$.
+The true crossing lies between the events $|X_i+g_i|>1\pm\delta_i$
+in the sense of inclusion. For each common choice of sign the
+comparisons are conditionally independent. Their individual probabilities
+differ from $L_i$ by at most $C(\delta_i+|g_i|^2)$ since the unperturbed
+probability is $\min(1,|g_i|/2)$. These differences have $L^k$ norms at
+most $C_k(\delta_i+r_i^2)$ by subgaussianity, and each factor has norm
+at most $C_k(r_i+|c_i|)$. By telescoping and H\"older the error from
+replacing the joint crossing probability by $\E\prod_{i\in J}L_i$
+is at most
+\[
+ C_k\sum_{i\in J}(\delta_i+r_i^2)\!
+            \prod_{j\in J\setminus\{i\}}(r_j+|c_j|).
+\]
+Summing over ordered tuples costs $o(1)$ since
+$\sum_{i\in I}(|c_i|+r_i^2)=o(1)$ and
+\[
+ \sum_{i,j\in I}|(v_i)_j|(r_j+|c_j|)
+ \le\Big(\sum_{i\in I}r_i\Big)
+       \Big(\sum_{j\in I}(r_j+|c_j|)^2\Big)^{1/2}=o(1).
+\]
+Repeated indices in $\E L^k$ also cost $o(1)$ by H\"older and
+$\sum_{i\in I}r_i^2=o(1)$. Apply consecutive inclusion-exclusion
+bounds for $\Pr(N=0)$ and the corresponding Taylor bounds for $e^{-L}$.
+After taking upper limits at fixed orders, their gap tends to zero with the
+orders since $\|L\|_k\le C\sqrt k$ by Minkowski and
+$(C\sqrt k)^k/k!\to0$. This proves \eqref{eq:transitionzero}.
+
+\medskip\noindent\textit{Choice of frame.}
+For $A=M^{1/2}O$, both $\Pr(Y_n\in OQ_n)$ and $1-\TV(Y_n,U_{OQ_n})$
+equal $\Pr(AX\in Q_n)+o(1)$ uniformly in $O$, by the overlap formula,
+$a\to0$ and $\det M\to1$.
+Write $\alpha=\sqrt{1-\lambda}$ and let $\beta=1+o(1/n)$ be the
+eigenvalue of $M^{1/2}$ on $u^\perp$. For $O=\Id$,
+$A=\beta\Id+(\alpha-\beta)uu^\top$ satisfies the hypotheses of
+\eqref{eq:transitionzero} on all indices. Moreover
+\[
+ \sum_i|v_i\cdot X|
+ =\frac{|\alpha-\beta|}{n}\sum_i|\sqrt n S-X_i|
+ = b|S|+o_{L^1}(1).
+\]
+The central limit theorem thus gives the asserted limit in this frame.
+
+For the upper bound take any sequence with overlap bounded away from
+zero. The argument for vanishing overlap in the proof of Theorem~\ref{th:rotation}
+shows that, after signing and permuting columns, the sum of row lengths
+of $B=A-\Id$ remains bounded. Indeed that argument only used
+$AA^\top\to\Id$ in operator norm, bounded summed absolute diagonal
+errors and divergence of the minimum row sum along a subsequence.
+Hence $|B^\top u|=O(1/\sqrt n)$ and
+$|Bu|\le|(M-\Id)u|+\|A\|_{\rm op}|B^\top u|=O(1/\sqrt n)$.
+
+Take $I$ to consist of the rows with $|B_{i:}|\le n^{-1/4}$.
+Only $O(n^{1/4})$ rows are omitted. Also
+$2c_i=M_{ii}-1-|B_{i:}|^2$, so $\sum_{i\in I}|c_i|=o(1)$.
+For $v=\sum_{i\in I}v_i$, Cauchy--Schwarz and the bound on $|Bu|$
+show that the omitted rows contribute $o(1)$ to the sum projected
+on $u$. Thus
+\[
+ v\cdot u=\sqrt n\,u^\top B u+o(1)
+ =-\tfrac12\sqrt n\,(\lambda+|B^\top u|^2)+o(1)\longrightarrow -b .
+\]
+By \eqref{eq:transitionzero} and the triangle inequality the overlap
+is at most $\E\exp(-|v\cdot X|/2)+o(1)$.
+
+Retain the entries of $v$ of magnitude at most $n^{-1/4}$ in a vector $w$,
+zeroing the others. Since $|v|\le C$, $v-w$ has support $O(\sqrt n)$
+and contributes $o(1)$ to the inner product with $u$. Hence
+$\liminf|w|\ge b$. Extract a subsequence with $|w|\to c\ge b$ and
+$(v-w)\cdot X$ converging weakly by tightness. The independent
+sum $w\cdot X$ converges to $cG_0$ by the triangular array central
+limit theorem, since its summands are bounded by $n^{-1/4}$.
+The two parts are independent. For any shift $y$,
+\[
+ \E e^{-|cG_0+y|/2}\le \E e^{-|cG_0|/2}\le\E e^{-b|G_0|/2}
+\]
+by integrating centered intervals against the symmetric unimodal
+Gaussian density. Average over the limiting shift. This upper bound
+applies along a further subsequence of every subsequence and proves
+the result.
+\end{proof}
+
+\section{A sharp upper bound in the transition range}\label{sec:profile}
+
+Let $g$ be standard normal, $m_*(t)=\E[|g|e^{-t|g|}]$ and
+$\Phi(b)=\E\exp(-b|g|/(2\sqrt3))$. We show that the examples in
+Theorem~\ref{th:rotation} give the largest possible limiting distance
+in an initial range of the transition. The upper bound does not require
+symmetry.
+
+\begin{theorem}\label{th:profile}
+Let $Y_n$ be centered full-dimensional log-concave laws in $\R^n$
+with $d_n=d(Y_n)>0$ tending to zero, and put
+$b_n=\sqrt n\,d_n\log(1/d_n)$. If $b_n\to b\in(0,\infty)$ and
+$m_*(b/(2\sqrt3))\ge m_*(0)/3$, then
+\[
+ \limsup_{n\to\infty}d_c(Y_n)\le1-\Phi(b).
+\]
+If $b_n\to0$, then
+\[
+ \limsup_{n\to\infty}d_c(Y_n)/b_n\le 1/\sqrt{6\pi}.
+\]
+The same bounds hold for the infimum of escape probabilities over centered covariance-matched parallelepipeds. For each stated limit $b\ge0$ there exists a sequence in all sufficiently large dimensions attaining the corresponding bound as a limit simultaneously for distance and escape. At $b=0$ this asserts existence of a sequence, without prescribing the rate of decay of $d_n$.
+\end{theorem}
+The condition in the first statement includes $0<b\le1$, since
+$m_*(t)\ge m_*(0)-t$ and $m_*(0)=\sqrt{2/\pi}$.
+
+\begin{proof}
+By linear invariance take $\eta=\TV(Y_n,U_{Q_n})\sim d_n$.
+Write $L=\log(1/\eta)$, $\tau=\eta L$, $B_n=\sqrt n\,\tau\sim b_n$
+and $M=3\Cov Y_n$. All estimates below refer to these coordinates.
+
+\medskip
+\noindent\textit{Large eigenvalues of the omitted moment.}
+There is a measurable $0\le H\le1$ on $Q_n$, $\E H=\eta$, such that
+\begin{equation}\label{eq:omittedprofile}
+ M=\Id-2\tau W+E,\qquad
+ W=\frac{\E[H(3XX^\top-\Id)]}{2\tau},\qquad
+ \|E\|_{\rm F}\le C\eta .
+\end{equation}
+Indeed use the equal-volume lifts in the proof of
+Theorem~\ref{th:matched}. The conditional probability of omission
+in the vertical coordinates is $H_k$ with mean equal to the lifted
+total variation distance. The exterior integral of every centered horizontal
+quadratic test with unit Frobenius norm is $O(\TV)$ by that proof.
+In fact $H_k$ equals $(1-2^n f_k)_+$ for the horizontal
+Lebesgue density $f_k$, by nesting on each vertical
+fiber. It converges in cube $L^1$ to the analogous $H$ for $Y_n$ at
+fixed $n$. Use horizontal moment convergence. This gives
+\eqref{eq:omittedprofile}, since both lifted volumes are one in
+cube units and $Y_n$ is centered.
+
+We have $\|W\|_{\rm F}\le C$ by \eqref{eq:matchedcov}. Every column
+has norm $O(1/\sqrt L)$ by testing against a unit vector and using
+$|X_i|\le1$ and the subgaussian tail of a unit projection on a
+weight of mass at most $\eta$. Also
+\[
+ \sum_i|W_{ii}|\le C\sqrt{n/L}.
+\]
+For this use the same tail estimate on the sum of the independent
+centered $3X_i^2-1$ with coefficients $\pm1/\sqrt n$ chosen according
+to the diagonal signs. Each negative eigenvalue has absolute value
+at most $1/(2L)$ by positivity of $\E[H XX^\top]$.
+
+Fix $\delta>0$. Keep the eigenvalues of $W$ exceeding $\delta$,
+writing the resulting matrix as
+$W_\delta=\sum_{j=1}^k\lambda_j u_j u_j^\top$ in decreasing order.
+Here $k\le C/\delta^2$ and the $u_j$ are orthonormal. Then
+\begin{equation}\label{eq:spectralprofile}
+ \sum_{j=1}^k\lambda_j\le1+o(1),\qquad
+ \max_{j\le k}\|u_j\|_\infty=o(1),\qquad
+ \limsup_n\|W-W_\delta\|_{\rm F}\le C\sqrt\delta .
+\end{equation}
+The vector estimate follows from the column bound. For the trace
+put $P=\sum_j u_j u_j^\top$. For $0<s<1$,
+\[
+ \E\exp(3s|PX|^2/2)\le(1-s)^{-k/2},
+\]
+by introducing an independent standard Gaussian vector in the range
+of $P$ and using $\E e^{v\cdot X}\le e^{|v|^2/6}$. With $q=\E H>0$,
+Jensen under the density $H/q$ gives
+\[
+ 3\E[H|PX|^2]\le (2q/s)\left(\log(1/q)+(k/2)\log(1/(1-s))\right).
+\]
+Take $s=1-1/L$ and use $q\le\eta$. This proves the trace estimate,
+also trivial at $q=0$.
+
+For clarity, on the cube and for any symmetric matrix $A$ and $r\ge2$,
+\[
+ \|3X^\top A X-\tr A\|_{L^r}
+ \le C(\sqrt r\,\|A\|_{\rm F}+r\|A\|_{\rm op}).
+\]
+The diagonal part follows from bounded independent summands.
+For the remaining terms use the random row and column partition in the proof of
+Theorem~\ref{th:matched}. Condition on the column variables.
+The linear form in the rows costs $C\sqrt r$ times the length of
+$T X$ for the corresponding rectangular restriction $T$ of $A$.
+For $s=1/(4\|T\|_{\rm op}^2)$ and nonzero $T$ the same Gaussian
+integration gives
+$\E e^{s|TX|^2}\le\det(\Id-2sTT^\top/3)^{-1/2}
+ \le e^{C s\|T\|_{\rm F}^2}$.
+Integrating the resulting tail beyond $C'\|T\|_{\rm F}$ bounds
+the $L^r$ norm of $|TX|$ by
+$C(\|T\|_{\rm F}+\sqrt r\,\|T\|_{\rm op})$, as needed.
+For $A=W-W_\delta$ the operator norm is at most $\delta$ eventually.
+Pair the quadratic with $H$ by H\"older at $r=L$, using
+$\tr(AW)=\|A\|_{\rm F}^2$. This gives
+$\|A\|_{\rm F}^2\lesssim \|A\|_{\rm F}/\sqrt L+\delta$,
+finishing \eqref{eq:spectralprofile}.
+
+\medskip
+\noindent\textit{Crossing probabilities.}
+Use the matched reference $M^{1/2}Q_n$. Set $B=M^{1/2}-\Id$.
+By Taylor expansion and \eqref{eq:omittedprofile},
+\[
+ \|B+\tau W\|_{\rm F}=o(\tau),\quad
+ \sum_i|B_{ii}|=o(B_n),\quad
+ \sum_i|B_{i:}|_2=O(B_n),\quad \|B\|_{\rm F}=O(\tau).
+\]
+In particular $|\log\det(\Id+B)|=o(B_n)$. Thus $d_c(Y_n)$ is at most
+$\Pr((\Id+B)X\notin Q_n)+o(B_n)$ by the overlap formula and
+$\eta=o(B_n)$. For $B_n\to b>0$, \eqref{eq:transitionzero} gives
+\begin{equation}\label{eq:profilecost}
+ d_c(Y_n)\le 1-\E\exp(-B_n R_n/(2\sqrt3))+o(1),
+ \qquad R_n=\sqrt{3/n}\,\|W X\|_1 .
+\end{equation}
+Indeed the maximum row norm tends to zero, and replacing the
+off-diagonal part of $B$ by $-\tau W$ in the absolute sum costs
+$o(B_n)$ in $L^1$ by the diagonal bound and Cauchy over rows.
+If $B_n\to0$, the union bound instead gives
+$d_c(Y_n)\le B_n\E R_n/(2\sqrt3)+o(B_n)$,
+since a row shift independent of the diagonal variable gives crossing
+probability at most half the expected absolute shift, up to
+$O(|B_{ii}|)$ for the diagonal perturbation.
+
+In these bounds replacing $W$ by $W_\delta$ changes $\E|R_n-R_{n,\delta}|$
+by at most $\|W-W_\delta\|_{\rm F}$, where
+$R_{n,\delta}=\sqrt{3/n}\|W_\delta X\|_1$.
+For fixed $\delta$ pass to a subsequence of constant $k$ and convergent
+eigenvalues. By \eqref{eq:spectralprofile}, the vector
+$(\sqrt3\,u_j\cdot X)_{j\le k}$ converges to a standard Gaussian
+vector $g=(g_1,\ldots,g_k)$ by the triangular array central limit
+theorem. We may replace $R_{n,\delta}$ in the preceding expectations
+by
+\[
+ R_g=\frac1{\sqrt n}\sum_i\left|\sum_{j\le k}\lambda_j (u_j)_i g_j\right|
+\]
+with error $o(1)$ at fixed $\delta$. Indeed the maps of the $k$ variables
+are uniformly Lipschitz by Cauchy over rows and vanish at zero.
+Extract locally uniformly convergent subsequences and use the uniform
+second moments to control tails. The case $k=0$ uses $R_g=0$.
+By rescaling down by $1+o(1)$ if needed we may take $\sum\lambda_j\le1$.
+Thus $\E R_g\le m_*(0)(\sum\lambda_j^2)^{1/2}\le m_*(0)$.
+This proves the bound at $b=0$ by sending $\delta$ to zero.
+
+\medskip
+\noindent\textit{A Gaussian comparison.}
+Set $t=b/(2\sqrt3)$. For $k>0$ we show
+$\E e^{-t R_g}\ge\E e^{-t|g_1|}$ under the stated condition.
+For a row vector $c$, with $c'$ its part after the first entry, one has
+\[
+ \E[e^{-t|g_1|}|c\cdot g|]
+ \le m_*(t)\sqrt{c_1^2+\frac{m_*(0)}{m_*(t)}|c'|^2}.
+\]
+Indeed with an independent standard normal $H_0$,
+$e^{-t|x|}=\E\exp(-t^2x^2/(2H_0^2))$.
+For $y=t|x|>0$ the derivative of this last expectation in $y$ equals
+its negative by substituting $y/h$ for $h$ in the integral on the
+positive half-line, and the value at zero is one.
+With $s=(1+t^2/H_0^2)^{-1/2}$ the weighted expectation on the left is
+$m_*(0)\E[s\sqrt{s^2c_1^2+|c'|^2}]$ by Gaussian integration.
+Use Cauchy and $\E s^2=m_*(t)/m_*(0)$.
+
+Apply this bound to each row and use Cauchy on their sum to get
+\[
+ \E[e^{-t|g_1|}R_g]
+ \le m_*(t)\sqrt{\lambda_1^2+3\sum_{j>1}\lambda_j^2}\le m_*(t).
+\]
+For the last inequality use
+$\sum_{j>1}\lambda_j^2\le
+ \min(\lambda_1(1-\lambda_1),(1-\lambda_1)^2)$
+on the two sides of $1/2$. The tangent inequality for $e^{-t x}$
+at $x=|g_1|$ proves the claim. In \eqref{eq:profilecost} one can
+replace $B_n$ by $b$ at a cost tending to zero since the expectations
+of $R_n$ are bounded. Send $\delta$ to zero to get the asserted
+bound, valid on every subsequence. The least escape probability is
+bounded above by $d_c(Y_n)$.
+
+\medskip
+\noindent\textit{Sharpness.}
+For positive $b$ use Proposition~\ref{prop:transition} with
+$a_n=2b/(\sqrt n\log n)$ for large $n$, since $d_n\sim a_n$.
+For $b=0$ use the same cap construction with any $a_n\to0$
+such that $\sqrt n\,a_n\log(1/a_n)\to0$ and $\log(1/a_n)=o(n)$,
+for example $a_n=1/n$.
+We detail the relative error needed in this case. Use the notation
+of the proof of Theorem~\ref{th:rotation} with $a=a_n$,
+$u=(1,\ldots,1)/\sqrt n$ and $1-\lambda$ the covariance eigenvalue
+of $M$ on $u$. The moderate deviation calculation gives
+$\lambda\sim 2a\log(1/a)$ and hence
+$\sqrt n(1-\sqrt{1-\lambda})\sim b_n$.
+The diagonal bounds above applied to $U_K$ give
+$\sum_i|M_{ii}-1|=o(b_n)$ and $|\log\det M|=o(b_n)$.
+
+It suffices to consider rotations with escape $O(b_n)$, by the
+upper bound already proved. In the original coordinates write
+$A=M^{1/2}O$. The distance between $U_{AQ_n}$ and $U_K$ differs from
+the escape probability by $o(b_n)$ by the volume ratio. Thus
+$\TV(U_{AQ_n},U_{Q_n})=O(b_n)$. After signing and permuting columns
+the row lengths of $B=A-\Id$ sum to $O(b_n)$ by
+\cite[Lemma~9.2]{LocalTV}. Also $\sum_i|B_{ii}|=o(b_n)$ since
+$2B_{ii}=M_{ii}-1-|B_{i:}|^2$. Let $v_i$ be the off-diagonal rows
+of $B$, padded with zero on the diagonal. The sum of pair crossing
+probabilities is $O(b_n^2)$ by the two-row estimate in the proof of \cite[Lemma~9.2]{LocalTV}. Thus
+\[
+ \Pr(AX\notin Q_n)\ge \tfrac12\sum_i\E|v_i\cdot X|-o(b_n)
+               \ge \tfrac12\E\left|\Big(\sum_i v_i\Big)\cdot X\right|-o(b_n).
+\]
+The first estimate uses the single-row probability
+$\E\min(1,|v_i\cdot X|/2)+O(|B_{ii}|)$ and the sum of squared row
+norms to control clipping. The projection of $\sum_i v_i$ onto $u$
+is $\sqrt n\,u^\top B u+o(b_n)\le-b_n+o(b_n)$.
+By permutation symmetry $\E[X\mid u\cdot X]=u(u\cdot X)$.
+Conditional Jensen and the central limit theorem therefore bound the
+last display from below by $(1/\sqrt{6\pi}-o(1))b_n$. Replacing $Q_n$
+by $K$ in the overlap and changing volume normalizations cost $o(b_n)$.
+This proves sharpness also for escape at $b=0$.
+\end{proof}
+
+\subsection*{When the sharp bound is attained}
+
+\begin{proposition}\label{prop:rigidprofile}
+In either regime of Theorem~\ref{th:profile}, say the bound is attained
+when the indicated sequence (the ratio for $b=0$) converges to the
+upper bound. Attainment for the matched distance is equivalent to
+attainment for the least escape probability. In any invertible linear coordinates (allowed to depend on $n$) with $\eta=\TV(Y_n,U_Q)\sim d_n$,
+both are equivalent to the existence of signed diagonals
+$u\in\{\pm1/\sqrt n\}^n$ with
+\begin{equation}\label{eq:diagonalloss}
+ 1-3\Var(u\cdot Y_n)\sim 2\eta\log(1/\eta).
+\end{equation}
+Equivalently, for the same diagonals and $X^-$ distributed according to
+$(U_Q-\Law(Y_n))_+/\eta$, one has
+\[
+ |u\cdot X^-|/\sqrt{(2/3)\log(1/\eta)}\longrightarrow1
+ \quad\text{in probability}.
+\]
+Here $(U_Q-\Law(Y_n))_+$ denotes the positive part of the signed measure. In particular equality requires $\log(1/d_n)=o(n)$.
+\end{proposition}
+
+\begin{proof}
+Use the notation of the preceding proof. We may take
+$H\,dU_Q=(U_Q-\Law(Y_n))_+$ in \eqref{eq:omittedprofile}.
+Indeed the vertical sections are nested, so projecting the missing
+part of the lifted cube to the base gives exactly the positive part
+of the difference of the projected probabilities. These converge in
+total variation. For $D=|u\cdot X^-|/\sqrt{2L/3}$ the subgaussian
+bound gives $\Pr(D>r)\le 2e^{(1-r^2)L}$ for $r>1$. Hence
+$\E(D^2-1)_+=o(1)$ and $\E D^2\to1$ is equivalent to $D\to1$
+in probability. This is \eqref{eq:diagonalloss} by
+\eqref{eq:omittedprofile}.
+
+If $L/n$ is bounded below along a subsequence then, for some $c>0$,
+$\log\E e^{s u\cdot X}\le (1-c)s^2/6$ at $s=\sqrt{6L}$ there.
+Indeed $\log(\sinh x/x)<x^2/6$ for $x>0$ by coefficient comparison,
+and the ratio to $x^2$ tends to zero at infinity. Take
+$x=s/\sqrt n$. Chernoff then gives
+$\Pr(D>1-c/4)\le 2 e^{-cL/2}$, excluding equality in the moment
+condition.
+
+Suppose first that the matched distance attains the limit. Then
+\begin{equation}\label{eq:gaussianrigid}
+ \lim_{\delta\downarrow0}\limsup_{n\to\infty}
+        |\E R_g-m_*(0)|=0
+\end{equation}
+for the Gaussian sums of the preceding proof at cutoff $\delta$.
+For $b=0$ this follows from the union bound and
+$\E R_g\le m_*(0)$ after the stated rescaling. For $b>0$ the expectation
+of the nonnegative tangent remainder
+\[
+ e^{-tR_g}-e^{-t|g_1|}+t e^{-t|g_1|}(R_g-|g_1|)
+\]
+has upper limit $O_b(\sqrt\delta)$ by \eqref{eq:profilecost},
+\eqref{eq:spectralprofile} and the weighted comparison. At rank zero
+use an auxiliary $g_1$. On any bounded interval the remainder controls
+the squared difference by strict convexity with curvature bounded
+below there. Since $\E R_g^2\le\sum\lambda_j^2\le1$, truncation gives
+\eqref{eq:gaussianrigid}. All these bounds hold along further
+subsequences of any subsequence at fixed cutoff.
+
+As $(\E R_g/m_*(0))^2\le\sum\lambda_j^2\le\lambda_1$, the top eigenvalue
+of $W$ tends to one. The rest have vanishing summed squares by
+\eqref{eq:spectralprofile}. Writing $v$ for the first unit eigenvector,
+the contribution of the other eigenvectors to $R_g$ has vanishing
+first absolute moment by Cauchy over rows. Thus
+$\|v\|_1/\sqrt n\to1$. Choosing the signs of $v$ gives a diagonal $u$
+with $|u-v|\to0$, and $u^\top W u\to1$ gives \eqref{eq:diagonalloss}.
+
+Conversely \eqref{eq:diagonalloss} implies
+$\|W-uu^\top\|_{\rm F}=o(1)$ by expansion of the square, since
+$\limsup\|W\|_{\rm F}\le1$ by \eqref{eq:spectralprofile}.
+Compare with the body $K$ of Theorem~\ref{th:rotation} along $u$
+with deleted probability $a=\eta$. Its matrix $M_*=3\Cov U_K$
+satisfies $M_*=\Id-2\tau uu^\top+o_{\rm F}(\tau)$ by the same
+argument, since $L=o(n)$ and $\lambda\sim2aL$ in that proof.
+Thus $M^{1/2}-M_*^{1/2}=o_{\rm F}(\tau)$ by expansion at the
+identity, where the subscript denotes a Frobenius norm error.
+For every orthogonal $O$ the laws uniform on $M^{1/2}OQ$ and
+$M_*^{1/2}OQ$ are at distance $o(B_n)$ by
+\cite[Lemma~9.2]{LocalTV}, applying the inverse of the first map
+and Cauchy over rows. The two original laws are within $2\eta=o(B_n)$
+of each other. Thus the matched distances differ by $o(B_n)$,
+and so do the optimal escapes. For the latter assertion the symmetric
+difference of the reference sets has volume $o(B_n)$ in cube units
+by the overlap formula, since the determinants tend to one. Replace
+the original law by cube probability at cost $\eta$.
+
+For $b>0$ now apply Proposition~\ref{prop:transition}. For $b=0$
+the sharpness proof of Theorem~\ref{th:profile} applies
+to these caps, since it uses only $L=o(n)$, $a\to0$ and
+$\sqrt n\,a L\to0$. This proves sufficiency for both quantities.
+Necessity for escape follows because escape is bounded by the matched
+distance.
+\end{proof}
+
+\begin{corollary}\label{cor:price}
+Under the equivalent conditions of Proposition~\ref{prop:rigidprofile},
+\[
+ G(Y_n)\ge(4/5-o(1))d_n\log(1/d_n).
+\]
+The constant is sharp, even among uniform laws on symmetric bodies.
+\end{corollary}
+\begin{proof}
+Keep the coordinates and notation of that proposition, reflecting
+to give $u$ positive entries. Write $a=\eta$ and $\E_-$ for expectation
+under the omitted probability $H\,dU_Q/a$. We have
+\begin{equation}\label{eq:price}
+ G(Y_n)\ge a\E_-D-Ca,\qquad D(x)=3|x|^2-n.
+\end{equation}
+Indeed apply the signed comparison in the proof of
+Theorem~\ref{th:gap} to the equal-volume lift, for which $q=1$.
+The missing vertical score is nonnegative on every fiber, since the
+retained part in the vertical cube is a concentric cube or empty.
+The horizontal integral tends to $\E[HD]$ by the convergence of
+$H_k$ in \eqref{eq:omittedprofile} at fixed $n$.
+
+Set $w(x)=(1-x^2)_+^2/4$, $w_i=w(X_i)$ and $\mu=\E w_i=2/15$.
+This weight and its second derivative $3x^2-1$ on $(-1,1)$ occur, up to a constant factor, in \cite[(3.1)]{Local}.
+The function $1-H$ extended by zero is log-concave, being the
+minimum of the cube indicator and the ambient density times $2^n$.
+Thus $I_{ij}(s)=\E[(1-H)w(X_i+s)w(X_j-s)]$ is log-concave for
+$i<j$ by Pr\'ekopa. We have $I_{ij}(0)\ge\mu^2/2$ for small $a$.
+The test and its Lipschitz first derivative vanish at both endpoints,
+so we may differentiate twice under the integral at zero and the
+unweighted derivatives integrate to zero. Hence
+\[
+ \E[H(\partial_i-\partial_j)^2(w_i w_j)]
+ \ge -C|\E[H(w_i'w_j-w_iw_j')]|^2.
+\]
+The sum of the squares on the right is $O(na)$. Indeed write
+$w_i'w_j=\mu w_i'+w_i'(w_j-\mu)$. The single-coordinate tests
+are orthogonal and repeated at most $n$ times. The ordered products
+are orthogonal even for reversed pairs by parity. Apply Bessel with
+$\E H^2\le a$. Expanding the left sides using $w_i''=3X_i^2-1$
+almost surely and bounding the single-index terms by $Cn$ gives
+\[
+ \mu\E_-D\ge\E_-\left(n^{-1/2}\sum_i w_i'\right)^2
+ -\E_-\left[\frac{D}{\sqrt n}\frac{\sum_i(w_i-\mu)}{\sqrt n}\right]-C .
+\]
+
+Both integrands are even. Fold $X^-$ to the half-space $u\cdot x\ge0$
+by central reflection, obtaining a law $P$ of density at most $2/a$
+relative to cube probability. For $s=\sqrt{6L}$ tilt cube probability
+by $e^{su\cdot X}$ to a product law $\nu$. Its relative entropy
+comparison is
+\[
+ D_{\rm KL}(P\Vert\nu)\le L+\log2-s\E_-|u\cdot X|+s^2/6=o(L)
+\]
+by the concentration in Proposition~\ref{prop:rigidprofile} and its
+upper tail bound. For each of $w'',w-\mu,w'$ the sum of $n$ copies
+centered under $\nu$ and divided by $\sqrt n$ has a uniformly bounded
+exponential moment of a small constant times its square, by boundedness
+and independence. Thus its second moment under $P$ is $o(L)$ by Jensen
+applied to the exponential divided by $dP/d\nu$ under $P$.
+As $s/\sqrt n\to0$, the first two uncentered sums after division have
+means under $\nu$ of order $O(L/\sqrt n)=o(\sqrt L)$ by evenness.
+The last has mean $-\mu s+O(s^3/n)$ by oddness and
+$\E[X_iw_i']=-\mu$. Cauchy now gives
+$\E_-D\ge\mu s^2-o(L)$, proving the result by \eqref{eq:price}.
+The cap examples of Theorem~\ref{th:profile} attain the coefficient
+by Theorem~\ref{th:rotation}.
+\end{proof}
+
+\section{The full transition range}\label{sec:envelope}
+
+We give a variational formula for the smallest limiting optimal
+overlap. $A$ skew-symmetric matrix in it accounts for the choice of the rotation.
+For $b>0$ put $t=b/(2\sqrt3)$. For any integer $k\ge1$ let $p=(p_i)_{i=1}^k$ be a positive
+probability vector, $\Gamma$ a positive semidefinite $k\times k$ matrix
+and $g\sim N(0,\Id_k)$. For real $k\times k$ matrices, define
+\[
+ F_b(p,\Gamma)=\sup_{\Omega^\top=-\Omega}\E\exp\Big(-t\sum_i\sqrt{p_i}\,
+               |((\Gamma+\Omega)g)_i|\Big),\qquad
+ \Psi(b)=\inf_{k,p,\Gamma:\,\tr \Gamma=1}F_b(p,\Gamma).
+\]
+Recall the least probability of escape $e_c(Y)$ from \eqref{eq:leastescape}.
+
+\begin{theorem}\label{th:envelope}
+Let $Y_n$ be centered full-dimensional log-concave laws in $\R^n$
+with $0<d_n=d(Y_n)\to0$ and $\sqrt n\,d_n\log(1/d_n)\to b\in(0,\infty)$.
+Then $d_c(Y_n)-e_c(Y_n)\to0$ and
+\[
+ \liminf_{n\to\infty}(1-d_c(Y_n))\ge\Psi(b).
+\]
+Each $F_b(p,\Gamma)$ with $\tr \Gamma=1$, and also $\Psi(b)$, occurs as the
+limit of $1-d_c(Y_n)$ for uniform laws on origin-symmetric convex
+bodies indexed by all sufficiently large $n$ under these hypotheses. Moreover
+\[
+ \Psi(b)\le\inf_{k\ge1}\Phi(b/k^{3/2})^k,\qquad
+ -\log\Psi(b)\asymp b^{2/3}\quad(b\ge1).
+\]
+\end{theorem}
+Thus $\Psi(b)=\Phi(b)$ for all $b>0$ that satisfy the condition of
+Theorem~\ref{th:profile}, whereas $\Psi(b)<\Phi(b)$ for all
+sufficiently large $b$, since $\Phi(b)\gtrsim 1/b$ for $b\ge1$ by
+integrating on $|g_1|\le 1/b$. In this comparison the dimension tends to infinity first, at fixed $b$.
+
+\begin{proof}
+Choose linear coordinates with $\eta=\TV(Y_n,U_Q)\sim d_n$.
+From \eqref{eq:omittedprofile} and \eqref{eq:spectralprofile},
+\begin{equation}\label{eq:envelopecov}
+ M=3\Cov Y_n=\Id-\frac{2b}{\sqrt n}D_n+o_{\rm F}(n^{-1/2}),
+ \qquad D_n\succeq0,\qquad \tr D_n\le1 ,
+\end{equation}
+where the error is in Frobenius norm. Indeed, at fixed cutoff
+$\delta$ the retained positive matrix has trace at most $1+o(1)$
+and the discarded part has limiting upper norm $O(\sqrt\delta)$.
+Rescale down to trace at most one if necessary and let $\delta$
+tend to zero sufficiently slowly. Thus $\sum_i|M_{ii}-1|=o(1)$
+by Cauchy on the error, and $\det M\to1$ by Taylor expansion.
+Up to $o(1)$, both $1-d_c(Y_n)$ and $1-e_c(Y_n)$ equal
+\begin{equation}\label{eq:envelopeframe}
+ \sup_{O\in O(n)}\Pr(M^{1/2}OX\in Q).
+\end{equation}
+Indeed replacing $Y_n$ by cube probability in the comparison costs
+at most $\eta$, and the volume ratio tends to one.
+
+\medskip\noindent\textit{Approximating by blocks.}
+Pass to a subsequence realizing the lower limit. Fix $0<\epsilon<1/2$
+and truncate $D_n$ at fixed rank $r\ge\epsilon^{-2}$, with Frobenius
+error at most $\epsilon$ by the trace bound. Write the truncation
+as $VV^\top$, $V\in\R^{n\times r}$, $\|V\|_{\rm F}\le1$.
+Put aside the at most $\epsilon^2 n$ rows with
+$|\sqrt n V_{i:}|>1/\epsilon$. Partition the remaining vectors
+$\sqrt n V_{i:}$ into finitely many cells of diameter at most
+$\epsilon$. Pass to a further subsequence on which their proportions
+converge and put aside also the cells of limiting proportion zero.
+The set $H$ put aside satisfies $|H|/n\le\epsilon^2+o(1)$.
+Its complement $L$ is partitioned into blocks $J_i$ with limiting
+proportions $q_i>0$ in the full set of $n$ indices.
+
+Let $U$ have as columns the normalized indicators of these blocks
+on $L$. Since $\|V_L-UU^\top V_L\|_{\rm F}\le\epsilon$ by averaging,
+\[
+ \Gamma_n=U^\top(D_n)_{LL}U,\qquad
+ \|(D_n)_{LL}-U\Gamma_n U^\top\|_{\rm F}\le4\epsilon
+\]
+by comparison with $V_LV_L^\top$ and its compression.
+Pass to $\Gamma_n\to \Gamma\succeq0$ with $\tr \Gamma\le1$.
+For any fixed skew-symmetric matrix $\Omega$ on the blocks take the
+skew-symmetric $S$ with
+\[
+ S_{LL}=U\Omega U^\top,\qquad S_{LH}=-(D_n)_{LH},\qquad S_{HH}=0 .
+\]
+Then $A=M^{1/2}\exp(-bS/\sqrt n)$ satisfies
+\[
+ A-\Id=-b(D_n+S)/\sqrt n+o_{\rm F}(n^{-1/2}),
+\]
+since $\|S\|_{\rm F}$ is bounded for fixed $\Omega$. The mixed entries now
+occur only in rows of $H$ to first order. Hence replacing $A-\Id$
+by $-bU(\Gamma+\Omega)U^\top/\sqrt n$ on $L$ by $L$ and zero elsewhere costs at
+most $O(b\epsilon)+o(1)$ in summed Euclidean row lengths, by Cauchy
+on $H$ and $L$ separately. The implied constant in $O(b\epsilon)$ is
+absolute.
+
+The expansion gives bounded summed row lengths, vanishing maximal
+row length and vanishing absolute diagonal sum for $A-\Id$.
+Use \eqref{eq:transitionzero} on all rows. The same replacement
+in the absolute shifts costs $O(b\epsilon)+o(1)$ in expectation by
+$\E|v\cdot X|\le |v|/\sqrt3$. Since $\sqrt3 U^\top X_L$ converges
+to a standard Gaussian vector, the lower limit in
+\eqref{eq:envelopeframe} is at least
+\[
+ \E\exp\Big(-t\sum_i\sqrt{q_i}\,|((\Gamma+\Omega)g)_i|\Big)-O(b\epsilon).
+\]
+Replacing $q_i$ by $p_i=q_i/\sum_j q_j$ can only decrease this bound.
+Take the supremum over $\Omega$. If $0<\tr \Gamma\le1$, dividing $\Gamma$ and $\Omega$ by
+$\tr \Gamma$ can only decrease the integrand. If $\tr \Gamma=0$, take $\Omega=0$.
+In either case the result is at least $\Psi(b)-O(b\epsilon)$.
+Let $\epsilon\downarrow0$.
+
+\medskip\noindent\textit{All orientations in a block model.}
+Suppose now $D_n=U\Gamma U^\top$ in \eqref{eq:envelopecov}, with
+$\tr \Gamma=1$ and $U$ the normalized indicators of $k$ blocks of sizes
+$n_i$ partitioning all axes, $n_i/n\to p_i>0$.
+We claim that \eqref{eq:envelopeframe} tends to $F_b(p,\Gamma)$.
+The preceding argument with no discarded rows or compression error
+gives the lower bound.
+
+For the upper bound take any sequence of orientations with positive
+limiting overlap. As in Proposition~\ref{prop:transition}, for
+$A=M^{1/2}O$ we can sign and permute columns so that $B=A-\Id$
+satisfies $\sum_i|B_{i:}|=O(1)$. Since the entries of $U$ are
+$O(n^{-1/2})$,
+\[
+ \|B^\top U\|_{\rm F}=O(n^{-1/2}),\qquad
+ \|BU\|_{\rm F}\le\|(M-\Id)U\|_{\rm F}
+       +\|A\|_{\rm op}\|B^\top U\|_{\rm F}=O(n^{-1/2}).
+\]
+By $B+B^\top+BB^\top=M-\Id$, along a subsequence
+$-\sqrt n\,U^\top BU/b\to \Gamma+\Omega$ for some skew-symmetric $\Omega$.
+
+Take $I$ to consist of the rows with $|B_{i:}|\le n^{-1/4}$.
+Then $\sum_{i\in I}|B_{ii}|=o(1)$ since
+$2B_{ii}=M_{ii}-1-|B_{i:}|^2$. Form $R$ from $B$ by zeroing the
+diagonal and all rows outside $I$. Put $V=-\sqrt n\,U^\top R/b$.
+Then $\|V\|_{\rm F}=O(1)$ by the summed row bound, and $VU\to \Gamma+\Omega$.
+Indeed the $O(n^{1/4})$ omitted rows contribute at most
+$O(\sqrt{|I^c|}\|BU\|_{\rm F})=o(1)$ to $\sqrt n\,U^\top B U$,
+and the removed diagonal on $I$ costs $o(1)$ as well. By
+\eqref{eq:transitionzero} on $I$ and the triangle inequality in
+each block,
+\[
+ \Pr(AX\in Q)\le\E e^{-\|RX\|_1/2}+o(1)
+ \le\E\exp\Big(-t\sum_i\sqrt{n_i/n}\,|(\sqrt3 VX)_i|\Big)+o(1).
+\]
+
+Along a further subsequence $\sqrt3 VX$ converges in law to
+$(\Gamma+\Omega)g+Z$ with $Z$ independent of $g$. Indeed split off the $O(\sqrt n)$
+columns of $V$ with norm above $n^{-1/4}$. Their random sum is tight.
+The corresponding rows of $U$ have vanishing Frobenius norm, so these
+indices contribute $o(1)$ to $VU$ and can be dropped from $U^\top X$
+at vanishing mean-square cost. On the remaining indices the two
+sums $\sqrt3 VX,\sqrt3 U^\top X$ have a joint Gaussian limit by
+the triangular array central limit theorem after taking convergent
+covariances. Their limiting cross covariance is $\Gamma+\Omega$.
+Gaussian regression and independence of the two index sets give
+the assertion. For fixed shift $z$ the limiting expectation with
+$(\Gamma+\Omega)g+z$ is maximized at zero by evenness and log-concavity in $z$
+after Gaussian integration. Condition on $Z$ to obtain the upper
+bound $F_b(p,\Gamma)$.
+
+\medskip\noindent\textit{Realization by simultaneous cuts.}
+Write $\Gamma=\sum_j\lambda_j v_j v_j^\top$ in orthonormal positive
+eigendirections and put $u_j=Uv_j$. For $a=2b/(\sqrt n\log n)$
+and $L=\log(1/a)$ choose $s_j$ so that the cap pair
+$E_j=\{|u_j\cdot X|>s_j\}$ has probability $\lambda_j a$.
+Delete all these pairs from $Q$, leaving a symmetric convex body $K$.
+As in the proof of Theorem~\ref{th:rotation},
+\[
+ s_j^2\sim 2L/3,\qquad
+ \E[(3(u_j\cdot X)^2-1)\one_{E_j}]\sim 2\lambda_j aL.
+\]
+Indeed $\|u_j\|_\infty=O(n^{-1/2})$, so at parameter
+$h=O(\sqrt{\log n})$ the log moment generating function has
+remainder $O(h^4\sum_i(u_j)_i^4)=O(h^4/n)$ after $h^2/6$, with
+first two derivative errors $O(|h|^3/n)$ and $O(h^2/n)$.
+Thus the tilted tail calculation applies, followed by integration
+of the subgaussian bound beyond $(1+\delta)s_j$ for fixed $\delta>0$.
+
+Distinct pairs have intersection probability at most
+$4\exp(-3(s_i^2+s_j^2)/2)=a^{2+o(1)}$ by orthogonality and the
+cube exponential bound. Thus $\TV(U_K,U_Q)\sim a$. A weight in
+$[0,1]$ of mass $q$ contributes $O(q\log(e/q))$ in Frobenius norm
+to the integral of $3XX^\top-\Id$ by the quadratic moment estimate
+in the proof of Theorem~\ref{th:profile}, so overlaps cost $o(aL)$.
+For a single pair, \eqref{eq:spectralprofile} applied to its
+indicator gives
+\[
+ T_j=\frac{\E[(3XX^\top-\Id)\one_{E_j}]}{2\lambda_j aL},
+ \qquad \limsup_n\|T_j\|_{\rm F}\le1 ,
+\]
+since $\log(1/(\lambda_j a))\sim L$. As $u_j^\top T_j u_j\to1$,
+expanding the square gives $T_j=u_j u_j^\top+o_{\rm F}(1)$.
+Summation and division by the retained fraction give
+\eqref{eq:envelopecov} for $Y_n=U_K$ with $D_n=U\Gamma U^\top$.
+
+Finally $d(Y_n)\sim a$. As in Theorem~\ref{th:rotation}, any
+reference within $\TV(U_K,U_Q)$ of $U_K$ has form $(\Id+B)Q$
+with $\sum_i|B_{i:}|=O(a)$. Thus $|u_j^\top B X|=O(a)$ pointwise
+for every $j$. Increasing every threshold by this bound costs
+$o(a)$ in total mass by the even unimodal density bound $1/(2s_j)$
+above $s_j$. Hence the reference puts at least $a-o(a)$ mass
+outside $K$. This proves realization for each model. A diagonal
+sequence of models approaching the infimum realizes $\Psi(b)$.
+Indeed for model $j$ within $1/j$ of the infimum choose strictly increasing
+dimension thresholds beyond which its scaled parameter and overlap
+are within $1/j$ of their limits. Use that model until the next threshold.
+
+\medskip\noindent\textit{Large parameters.}
+For diagonal $\Gamma$ the supremum in $F_b$ occurs at $\Omega=0$.
+Use independent standard normals $h_i$ and the Gaussian mixture
+identity in the proof of Theorem~\ref{th:profile}. With
+$S=\operatorname{diag}(t^2p_i/h_i^2)$ the integral equals
+\[
+ \E_h\det(\Id+(\Gamma+\Omega)^\top S(\Gamma+\Omega))^{-1/2}.
+\]
+By Cauchy--Binet the determinant is the sum of
+$\det((\Gamma+\Omega)_{J,L})^2\prod_{j\in J}S_{jj}$ over equally sized
+index sets $J,L$, including the empty term. Keep only $J=L$.
+Each principal minor of $\Gamma+\Omega$ is at least the corresponding
+minor of $\Gamma$ by factoring out the positive diagonal and pairing the
+purely imaginary eigenvalues of the resulting skew matrix, with
+continuity at zero diagonal entries. Thus the determinant is at
+least its value for $\Omega=0$. Equal blocks and $\Gamma=\Id_k/k$ now
+give $\Psi(b)\le\Phi(b/k^{3/2})^k$. Take $k=\lfloor b^{2/3}\rfloor$
+for $b\ge1$.
+
+Conversely for any $\Gamma$ of trace one take $\Omega=0$ and use
+$\sum_i\sqrt{p_i}|(\Gamma g)_i|\le|\Gamma g|$. For $s>0$,
+\[
+ F_b(p,\Gamma)\ge\E e^{-t|\Gamma g|}
+ \ge e^{-t^2/(2s)}\det(\Id+s \Gamma^2)^{-1/2}.
+\]
+Since $\log(1+x^2)\le2x$ for $x\ge0$, the log determinant is
+at most $2\sqrt s\,\tr \Gamma=2\sqrt s$. Take $s=b^{4/3}$ to conclude.
+\end{proof}
+
+\section*{Acknowledgments}
+This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author assumes full responsibility for the correctness of this manuscript.
+
+\small
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{FMS} M.~Fradelizi and F.~Mar\'in Sola, \emph{Entropy, slicing problem and functional Mahler's conjecture}, Indiana Univ. Math. J. \textbf{75} (2026), no.~3, 825--843. Numbers and pages are cited from \href{https://arxiv.org/abs/2406.07406v1}{arXiv:2406.07406v1}.
+\bibitem{Stability} D.~Goel, \emph{Even Isotropic Log-Concave Laws Near the Cube Have Nearly the Cube's Entropy per Dimension, with Sharp Exponents}, Zenodo (2026), version 1, \href{https://doi.org/10.5281/zenodo.25670097}{doi:10.5281/zenodo.25670097}.
+\bibitem{Local} D.~Goel, \emph{The Cube Locally Maximizes the Isotropic Constant among Origin-Symmetric Convex Bodies}, Zenodo (2026), version 1, \href{https://doi.org/10.5281/zenodo.25671062}{doi:10.5281/zenodo.25671062}.
+\bibitem{Projection} D.~Goel, \emph{A Nearly Uniform Cube Projection Carries the Sharp Slicing Bound from the Sections to the Whole Symmetric Convex Body}, Zenodo (2026), version 1, \href{https://doi.org/10.5281/zenodo.25675795}{doi:10.5281/zenodo.25675795}.
+\bibitem{LocalTV} D.~Goel, \emph{Symmetric Convex Bodies within a Small Dimension-Free Total Variation Distance of the Cube Satisfy the Sharp Slicing Conjecture}, Zenodo (2026), version 1, \href{https://doi.org/10.5281/zenodo.25678434}{doi:10.5281/zenodo.25678434}.
+\bibitem{JKV} H.~Jia, P.~K.~Kothari and S.~S.~Vempala, \emph{Beyond moments: robustly learning affine transformations with asymptotically optimal error}, preprint (2023), \href{https://arxiv.org/abs/2302.12289v1}{arXiv:2302.12289v1}.
+\bibitem{NT} P.~Nayar and T.~Tkocz, \emph{S-inequality for certain product measures}, Math. Nachr. \textbf{287} (2014), no.~4, 398--404. Numbers are cited from \href{https://arxiv.org/abs/1210.5546v2}{arXiv:1210.5546v2}.
+\bibitem{SZ} Z.~Song and X.~Zhang, \emph{An $O(1)$ bound for the KLS constant}, preprint (2026), \href{https://arxiv.org/abs/2610.01447v3}{arXiv:2610.01447v3}.
+\end{thebibliography}
+\end{document}
