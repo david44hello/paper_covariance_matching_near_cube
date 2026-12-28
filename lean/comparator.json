@@ -1,0 +1,26 @@
+{
+  "challenge_module": "RegistryChallenge",
+  "solution_module": "RegistrySolution",
+  "definition_names": [],
+  "theorem_names": [
+    "Diagonal.Paper.headline",
+    "Diagonal.Paper.strips",
+    "Diagonal.Paper.peak",
+    "Diagonal.Paper.hellinger",
+    "Diagonal.Paper.linear",
+    "Diagonal.Paper.escape_estimate",
+    "Diagonal.Paper.matching",
+    "Diagonal.Paper.gap",
+    "Diagonal.Paper.rotation",
+    "Diagonal.Paper.overlap",
+    "Diagonal.Paper.profile",
+    "Diagonal.Paper.rigidity",
+    "Diagonal.Paper.price",
+    "Diagonal.Paper.envelope"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}
