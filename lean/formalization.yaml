@@ -1,0 +1,188 @@
+version: v0.4
+project:
+  name: "A Convex Body Almost Equal to a High-Dimensional Cube Can Be Almost Disjoint from Every Parallelepiped with the Same Covariance"
+  description: >-
+    Theorem A and Theorems 11.1 and 13.1 give the sharp matching scale and symmetric examples.
+    Proposition 14.1 gives the overlap formula. Theorem 15.1, Proposition 15.2 and Corollary 15.3
+    give the initial bound, its equality cases and the entropy cost of attaining it.
+    Theorem 16.1 gives the Gaussian formula for every positive limiting parameter.
+    Theorems 1.1–1.4 on strips, peak density, Hellinger distance and the linear estimate
+    take the cited projection and Poincaré results. Theorems 1.5 and 12.1 on escape and
+    covariance error also take the cited local entropy bound.
+  authors: [Dave Goel]
+  license: All rights reserved
+  responsible_maintainers: [Dave Goel]
+classification:
+  arxiv: [math.MG, math.PR, math.FA, math.IT]
+  msc2020: [52A23, 52A40, 60E15, 94A17]
+sources:
+- title: "A Convex Body Almost Equal to a High-Dimensional Cube Can Be Almost Disjoint from Every Parallelepiped with the Same Covariance"
+  authors: [Dave Goel]
+  id: "10.5281/zenodo.25678899"
+  type: paper
+  location: https://doi.org/10.5281/zenodo.25678900
+  relationship: formalizes
+  note: "Version 1, December 27, 2026, DOI 10.5281/zenodo.25678900."
+- title: "A Nearly Uniform Cube Projection Carries the Sharp Slicing Bound from the Sections to the Whole Symmetric Convex Body"
+  authors: [Dave Goel]
+  id: "10.5281/zenodo.25675795"
+  type: paper
+  location: "https://doi.org/10.5281/zenodo.25675795"
+  relationship: other
+  note: "Zenodo (2026), version 1, Lemma 4.1. Theorems 1.1–1.5 and 12.1 take the centered cost and midpoint bounds for uniform sections as Paths.Projection41."
+- title: "An O(1) Bound for the KLS Constant"
+  authors: [Zhao Song, Xinzhi Zhang]
+  id: "arXiv:2610.01447v3"
+  type: paper
+  location: "https://arxiv.org/abs/2610.01447v3"
+  relationship: other
+  note: "Preprint (2026), version 3, Theorem 6.1. Theorems 1.1–1.5 and 12.1 take the covariance form after whitening for compactly supported C¹ tests as PoincareApplication.Poincare."
+- title: "Symmetric Convex Bodies within a Small Dimension-Free Total Variation Distance of the Cube Satisfy the Sharp Slicing Conjecture"
+  authors: [Dave Goel]
+  id: "10.5281/zenodo.25678434"
+  type: paper
+  location: "https://doi.org/10.5281/zenodo.25678434"
+  relationship: other
+  note: "Zenodo (2026), version 1, Theorem 1.1. Theorems 1.5 and 12.1 take the local lower entropy bound for even laws as Escape.LocalTV."
+related_formalizations:
+- id: "https://github.com/google-deepmind/formal-papers-2026/commit/f9d1bd914e884d4f49573abc7aa3f2ba82fec413"
+  relationship: builds-on
+  note: "Selected Lean declarations for covariance. See THIRD_PARTY.md."
+- id: "https://github.com/TauCetiProject/TauCeti/commit/8da081f38942c3b2b4930ac863f772106d6ef9d8"
+  relationship: builds-on
+  note: "Selected Lean declarations for convex sets and probability. See THIRD_PARTY.md."
+prover:
+  name: Lean
+  version: v4.37.1
+dependencies:
+- name: mathlib
+  version: v4.37.1
+artifacts:
+  lean_root: .
+  lean_toolchain: lean-toolchain
+  lakefile: lakefile.toml
+  lake_manifest: lake-manifest.json
+  challenge_module: RegistryChallenge
+  solution_module: RegistrySolution
+  comparator_config: comparator.json
+  verification_script: scripts/check.sh
+  readme: README.md
+  reading_guide: WHAT_TO_READ.md
+  claim_map: CLAIM_MAP.tsv
+  axiom_probe: PrintAxioms.lean
+  frozen_manifest: FROZEN_STATEMENTS_SHA256SUMS
+summary:
+  title: "A Convex Body Almost Equal to a High-Dimensional Cube Can Be Almost Disjoint from Every Parallelepiped with the Same Covariance"
+  abstract: >-
+    The infimum of total variation distances to centered uniform parallelepipeds can
+    tend to zero while the infimum with matching covariance tends to one.
+    The proof gives the sharp scale of the increase, a Gaussian optimization in positive dimensions
+    over positive semidefinite trace-one matrices with positive probability weights, a criterion for equality in the initial range
+    and a sharp lower bound on the entropy cost of equality. Given the cited projection and Poincaré
+    estimates, the formalization identifies the small-volume strips
+    that maximize the covariance trace and proves stability with sharp powers.
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+  scope: >-
+    Fourteen statements. Theorem A, Theorems 11.1, 13.1, 15.1 and 16.1,
+    Propositions 14.1 and 15.2 and Corollary 15.3 have no additional inputs.
+    Theorems 1.1–1.5 and 12.1 take the uniform-section conclusions of Goel,
+    Lemma 4.1, DOI 10.5281/zenodo.25675795, and the covariance-normalized
+    Poincaré bound from Song and Zhang, arXiv:2610.01447v3, Theorem 6.1.
+    Theorems 1.5 and 12.1 also take the even-law entropy lower bound of
+    Goel, Theorem 1.1, DOI 10.5281/zenodo.25678434.
+    Singular-law distances, separate statements of the six numbered lemmas,
+    the example with attained peak and the observation about translated
+    parallelepipeds after Theorem A are outside the comparison.
+automation:
+  methods:
+  - method: agent
+    models: [Gemini, ChatGPT]
+    tool_setup: "Gemini and ChatGPT wrote the Lean files."
+fidelity:
+  divergences: >-
+    Real densities are taken with respect to Lebesgue measure, using upper
+    semicontinuous representatives. Covariance uses centered moments.
+    Asymptotic results ignore finitely many indices. Theorem A supplies
+    bodies at all indices and Proposition 14.1 includes the finite overlap
+    identity. The guide describes the alternative covariance approximation.
+    General definitions on singular measures lie outside this package.
+review:
+  status: agent-reviewed
+  reviewers: [Claude]
+  notes: "Claude compared each Lean statement in this entry with the paper. Lean's kernel and lake comparator checked the proofs."
+alignment:
+  namespace: Diagonal.Paper
+  statements:
+  - source: >-
+      Theorem A, version 1. For centered full-dimensional log-concave laws in dimension n ≥ 1, the matching upper bound, including distance zero. For each eventually positive sequence aₙ tending to zero, symmetric bodies attaining the order of the bound with d/aₙ tending to one, and matched distance tending to one if √n aₙ log(1/aₙ) diverges to infinity.
+    lean: Diagonal.Paper.headline
+    module: RegistryChallenge
+    status: proved
+  - source: >-
+      Theorem 1.1, version 1. Among convex bodies in the cube in dimension n ≥ 2 at a sufficiently small positive volume fraction, the extremizing strips with distinct coordinates, both directions of the trace equality and sharpness of both powers even under central symmetry. Given the cited Projection and Poincaré estimates.
+    lean: Diagonal.Paper.strips
+    module: RegistryChallenge
+    status: proved
+  - source: >-
+      Theorem 1.2, version 1. For an upper semicontinuous log-concave cube probability density bounded almost everywhere by 1/p relative to cube probability, n ≥ 2 and 0 < p ≤ 1, a trace deficit bound and, for p ≤ p₀, a second bound. Both have centered versions. For p ≤ p₀ the strip term alone suffices if total variation from the cube is at least C√p, or at least Cp for centered laws. Given the cited Projection and Poincaré estimates.
+    lean: Diagonal.Paper.peak
+    module: RegistryChallenge
+    status: proved
+  - source: >-
+      Theorem 1.3, version 1. For cube-supported full-dimensional log-concave laws in positive dimension with absolute pair correlations at most a fixed 0 < ρ < 1, squared Hellinger distance is at most C(ρ) times the trace deficit. Given the cited Projection and Poincaré estimates.
+    lean: Diagonal.Paper.hellinger
+    module: RegistryChallenge
+    status: proved
+  - source: >-
+      Theorem 1.4, version 1. For cube-supported full-dimensional log-concave laws in dimension n ≥ 1 with absolute pair correlations at most a fixed 0 < ρ < 1, the L¹ norm of f − u − 3⟨m,x⟩u is at most C(ρ) Z. Here f is the Lebesgue density, u is the uniform density on [−1,1]ⁿ, m is the mean vector and Z = n − 3 tr Cov(f). Total variation from u is at most C(ρ) times the sum of Z and the Euclidean norm of m. Given the cited Projection and Poincaré estimates.
+    lean: Diagonal.Paper.linear
+    module: RegistryChallenge
+    status: proved
+  - source: >-
+      Theorem 1.5, version 1. For centered full-dimensional log-concave laws in dimension n ≥ 1 with coordinate variances one third and absolute pair correlations at most a fixed 0 < ρ < 1, escape and total variation are comparable. Below a threshold depending on ρ the bounds include the sum of marginal exits, squared covariance error and entropy gap, with a lower gap bound for even laws. Given the cited Projection, Poincaré and local entropy estimates.
+    lean: Diagonal.Paper.escape_estimate
+    module: RegistryChallenge
+    status: proved
+  - source: >-
+      Theorem 11.1, version 1. For centered full-dimensional log-concave laws in positive dimension, the upper bound for matched distance including zero distance. The infimum of escape probabilities over matched frames tends to zero if d is little-o of 1/(√n log n).
+    lean: Diagonal.Paper.matching
+    module: RegistryChallenge
+    status: proved
+  - source: >-
+      Theorem 12.1, version 1. In positive dimension, the signed covariance estimate for centered full-dimensional log-concave laws sufficiently close to the cube in total variation, the improved estimate at small escape under the hypotheses of Theorem 1.5 and the matching bound for even full-dimensional log-concave laws with d below an absolute threshold. Given the cited Projection, Poincaré and local entropy estimates.
+    lean: Diagonal.Paper.gap
+    module: RegistryChallenge
+    status: proved
+  - source: >-
+      Theorem 13.1, version 1. For 0 < aₙ < 1 tending to zero, uniform symmetric examples with covariance one third of the identity, d asymptotic to aₙ, two-sided entropy gap order, sharp coefficient when log(1/aₙ) is little-o of n, and lower bounds on distance and escape including the divergence limit.
+    lean: Diagonal.Paper.rotation
+    module: RegistryChallenge
+    status: proved
+  - source: >-
+      Proposition 14.1, version 1. Remove two opposite caps perpendicular to the all-ones diagonal of the cube, of total fraction 0 < aₙ < 1 tending to zero. If √n aₙ log(1/aₙ) tends to b > 0, after positive definite whitening to covariance I/3 the supremum of survival over orthogonal frames, one minus matched distance and identity-frame survival all tend to E exp(−b abs(g)/(2√3)) for standard normal g. The finite identity holds for every uniform convex body with covariance one third of the identity.
+    lean: Diagonal.Paper.overlap
+    module: RegistryChallenge
+    status: proved
+  - source: >-
+      Theorem 15.1, version 1. For centered full-dimensional log-concave laws with 0 < dₙ tending to zero and bₙ = √n dₙ log(1/dₙ) tending to b, sharp bounds on matched distance and the infimum of escape probabilities over matched frames, attained together in the limit. For standard normal g write mStar(t) = E[abs(g) exp(−t abs(g))]. At b = 0 divide by bₙ. For b > 0 require mStar(b/(2√3)) ≥ mStar(0)/3, including 0 < b ≤ 1.
+    lean: Diagonal.Paper.profile
+    module: RegistryChallenge
+    status: proved
+  - source: >-
+      Proposition 15.2, version 1. In either regime of Theorem 15.1, equivalence of attainment for distance and escape, necessity of moderate deviations, and the signed diagonal variance and concentration criteria in every invertible linear coordinate system in which the distance to the cube divided by dₙ tends to one.
+    lean: Diagonal.Paper.rigidity
+    module: RegistryChallenge
+    status: proved
+  - source: >-
+      Corollary 15.3, version 1. Under the equality conditions of Proposition 15.2 in the range of Theorem 15.1, the sharp asymptotic lower bound 4/5 for G divided by dₙ log(1/dₙ). Here G is twice the entropy excess over a uniform parallelepiped with matching covariance. Symmetric uniform examples attain the profile and entropy bounds together.
+    lean: Diagonal.Paper.price
+    module: RegistryChallenge
+    status: proved
+  - source: >-
+      Theorem 16.1, version 1. For centered full-dimensional log-concave laws with 0 < dₙ tending to zero and √n dₙ log(1/dₙ) tending to b > 0, the Gaussian bound and vanishing difference between matched distance and the infimum of escape probabilities over matched frames. Realization as limits of the Gaussian infimum and the value of each positive-dimensional model with positive weights summing to one and a positive semidefinite trace-one matrix, the equal-block bound and large-parameter order.
+    lean: Diagonal.Paper.envelope
+    module: RegistryChallenge
+    status: proved
